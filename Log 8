@@ -1,0 +1,274 @@
+=== 1. FULL AI CORE REGISTRY ===
+{
+    "value":  [
+                  {
+                      "id":  "http://127.0.0.1:5020",
+                      "name":  "Social media Posts generation Agent",
+                      "url":  "http://127.0.0.1:5020",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15046/structurize",
+                      "name":  "structuredtext-agent",
+                      "url":  "http://127.0.0.1:15046/structurize",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:8091",
+                      "card":  {
+                                   "name":  "Explainit",
+                                   "description":  "Explains supplied evidence using caller-provided domain context. Does not route questions or retrieve data.",
+                                   "version":  "0.2.0",
+                                   "capabilities":  {
+                                                        "streaming":  false,
+                                                        "pushNotifications":  false,
+                                                        "extendedAgentCard":  false
+                                                    },
+                                   "defaultInputModes":  [
+                                                             "application/json"
+                                                         ],
+                                   "defaultOutputModes":  [
+                                                              "text/plain",
+                                                              "application/json"
+                                                          ],
+                                   "skills":  [
+                                                  {
+                                                      "id":  "explain-evidence",
+                                                      "name":  "Explain supplied evidence",
+                                                      "description":  "Accept question, evidence datasets, domain context, verified facts and limitations; return a grounded explanation.",
+                                                      "tags":  [
+                                                                   "explanation",
+                                                                   "evidence",
+                                                                   "analysis"
+                                                               ]
+                                                  }
+                                              ],
+                                   "supportedInterfaces":  [
+                                                               {
+                                                                   "protocolBinding":  "JSONRPC",
+                                                                   "url":  "http://localhost:8091/a2a",
+                                                                   "protocolVersion":  "1.0"
+                                                               }
+                                                           ],
+                                   "preferredTransport":  "JSONRPC"
+                               },
+                      "status":  "online",
+                      "lastSeen":  "2026-12-01T22:15:42.513423500Z",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15048/translate",
+                      "name":  "translation-agent",
+                      "url":  "http://127.0.0.1:15048/translate",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15044/transcribe",
+                      "name":  "SpeechAgent",
+                      "url":  "http://127.0.0.1:15044/transcribe",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:12000",
+                      "card":  {
+                                   "name":  "Location Agent",
+                                   "description":  "Returns the ascii name of the closest location to the given lat/long",
+                                   "version":  "1.0.0.Final",
+                                   "capabilities":  {
+                                                        "streaming":  true,
+                                                        "pushNotifications":  false,
+                                                        "extendedAgentCard":  false
+                                                    },
+                                   "defaultInputModes":  [
+                                                             "application/json"
+                                                         ],
+                                   "defaultOutputModes":  [
+                                                              "text"
+                                                          ],
+                                   "skills":  [
+                                                  {
+                                                      "id":  "nearest_location",
+                                                      "name":  "Get location",
+                                                      "description":  "Returns the ascii name of the closest location to the given lat/long in dec deg",
+                                                      "tags":  [
+                                                                   "location-lookup"
+                                                               ],
+                                                      "examples":  [
+                                                                       "{lat: 45.2212, lon: -76.1953}"
+                                                                   ]
+                                                  }
+                                              ],
+                                   "supportedInterfaces":  [
+                                                               {
+                                                                   "protocolBinding":  "JSONRPC",
+                                                                   "url":  "http://localhost:12000",
+                                                                   "protocolVersion":  "1.0"
+                                                               }
+                                                           ],
+                                   "preferredTransport":  "JSONRPC"
+                               },
+                      "status":  "online",
+                      "lastSeen":  "2026-12-01T22:15:42.493521900Z",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:10001",
+                      "name":  "MIDAS Agent",
+                      "url":  "http://localhost:10001",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:11000",
+                      "name":  "Dice Agent",
+                      "url":  "http://localhost:11000",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  }
+              ],
+    "Count":  8
+}
+
+=== 2. EXPLAINIT A2A DIRECT TEST ===
+{
+    "result":  {
+                   "task":  {
+                                "id":  "2bc7361c-5dab-4268-831e-80256d841ecc",
+                                "contextId":  "3d9ff1a7-f2f6-4791-8d9a-941472690464",
+                                "status":  {
+                                               "state":  "TASK_STATE_COMPLETED",
+                                               "timestamp":  "2026-12-01T22:15:53.415809Z"
+                                           },
+                                "artifacts":  [
+                                                  {
+                                                      "artifactId":  "c5af925a-0507-4151-b8e4-e4198751969a",
+                                                      "name":  "analysis_result",
+                                                      "parts":  [
+                                                                    {
+                                                                        "data":  {
+                                                                                     "success":  true,
+                                                                                     "row_count":  1.0,
+                                                                                     "sql":  "",
+                                                                                     "answer":  "Unit A\u0027s Combat Power decreased by 6.98 percentage points from 79.07% to 72.09% at 9 minutes.\n\nEvidence limitations: No event evidence is supplied to establish a cause.",
+                                                                                     "explanation":  {
+                                                                                                         "intent":  "explain_evidence",
+                                                                                                         "narrative_status":  "generated",
+                                                                                                         "presentation":  {
+                                                                                                                              "table_expanded":  false
+                                                                                                                          },
+                                                                                                         "sources":  [
+                                                                                                                         {
+                                                                                                                             "metadata":  {
+
+                                                                                                                                          },
+                                                                                                                             "row_count":  1.0,
+                                                                                                                             "completeness":  "complete_for_query",
+                                                                                                                             "source":  "midas-agent",
+                                                                                                                             "id":  "metric_changes"
+                                                                                                                         }
+                                                                                                                     ]
+                                                                                                     },
+                                                                                     "attempts":  0.0,
+                                                                                     "error":  "",
+                                                                                     "rows":  [
+                                                                                                  {
+                                                                                                      "time_ms":  540000.0,
+                                                                                                      "current":  72.09,
+                                                                                                      "previous":  79.07,
+                                                                                                      "change":  -6.98
+                                                                                                  }
+                                                                                              ]
+                                                                                 }
+                                                                    },
+                                                                    {
+                                                                        "text":  "Unit A\u0027s Combat Power decreased by 6.98 percentage points from 79.07% to 72.09% at 9 minutes.\n\nEvidence limitations: No event evidence is supplied to establish a cause."
+                                                                    }
+                                                                ]
+                                                  }
+                                              ],
+                                "history":  [
+                                                {
+                                                    "messageId":  "1df24dbc-a191-4c56-9fe7-f427f6d8abf6",
+                                                    "contextId":  "3d9ff1a7-f2f6-4791-8d9a-941472690464",
+                                                    "taskId":  "2bc7361c-5dab-4268-831e-80256d841ecc",
+                                                    "role":  "ROLE_USER",
+                                                    "parts":  [
+                                                                  {
+                                                                      "data":  {
+                                                                                   "facts":  [
+                                                                                                 "At 9 minutes (540000 ms), Combat Power changed from 79.07% to 72.09%, a decrease of 6.98 percentage points."
+                                                                                             ],
+                                                                                   "contract_version":  "1.0",
+                                                                                   "context":  {
+                                                                                                   "processor":  "Combat Power",
+                                                                                                   "causal_confidence":  "association_only"
+                                                                                               },
+                                                                                   "limitations":  [
+                                                                                                       "No event evidence is supplied to establish a cause."
+                                                                                                   ],
+                                                                                   "evidence":  [
+                                                                                                    {
+                                                                                                        "column_meanings":  {
+                                                                                                                                "current":  "percentage",
+                                                                                                                                "previous":  "percentage",
+                                                                                                                                "change":  "percentage points"
+                                                                                                                            },
+                                                                                                        "source":  "midas-agent",
+                                                                                                        "completeness":  "complete_for_query",
+                                                                                                        "id":  "metric_changes",
+                                                                                                        "rows":  [
+                                                                                                                     {
+                                                                                                                         "time_ms":  540000.0,
+                                                                                                                         "current":  72.09,
+                                                                                                                         "previous":  79.07,
+                                                                                                                         "change":  -6.98
+                                                                                                                     }
+                                                                                                                 ]
+                                                                                                    }
+                                                                                                ],
+                                                                                   "question":  "Why did Unit A\u0027s Combat Power drop?"
+                                                                               }
+                                                                  }
+                                                              ]
+                                                }
+                                            ],
+                                "metadata":  {
+                                                 "stage":  "explaining"
+                                             }
+                            }
+               },
+    "id":  "098b0da7-6f9a-49a2-8871-90d68a0837f8",
+    "jsonrpc":  "2.0"
+}
+
+=== 3. SERVICE STATUS ===
+11434 : ONLINE
+8091 : ONLINE
+9801 : ONLINE
+5672 : ONLINE
+10001 : OFFLINE
+8081 : OFFLINE
+12000 : ONLINE
+
+=== TEST COMPLETE ===
+PS C:\dev - Copy\explainit-agent>
