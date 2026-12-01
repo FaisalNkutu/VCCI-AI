@@ -1,0 +1,62 @@
+PS C:\Users\f.nkutu> Write-Host "`n=== LOCATION AGENT CARD ===" -ForegroundColor Cyan; try { Invoke-RestMethod "http://localhost:12000/.well-known/agent-card.json" -TimeoutSec 5 | ConvertTo-Json -Depth 20 } catch { Write-Host $_.Exception.Message }; Write-Host "`n=== AI CORE ENDPOINTS ===" -ForegroundColor Cyan; foreach ($path in @("/","/health","/agents","/api/agents")) { try { $r=Invoke-WebRequest -Uri ("http://localhost:9801"+$path) -UseBasicParsing -TimeoutSec 5; Write-Host "$path : HTTP $($r.StatusCode)"; if($path -ne "/"){Write-Host $r.Content} } catch { Write-Host "$path : $($_.Exception.Message)" } }; Write-Host "`n=== ACTIVE PORTS ===" -ForegroundColor Cyan; Get-NetTCPConnection -State Listen | Where-Object {$_.LocalPort -in @(9801,12000,12001,5672,15672)} | Format-Table LocalAddress,LocalPort,OwningProcess; Start-Process "http://localhost:9801"
+
+=== LOCATION AGENT CARD ===
+{
+    "name":  "Location Agent",
+    "description":  "Returns the ascii name of the closest location to the given lat/long",
+    "version":  "1.0.0.Final",
+    "capabilities":  {
+                         "streaming":  true,
+                         "pushNotifications":  false,
+                         "extendedAgentCard":  false
+                     },
+    "defaultInputModes":  [
+                              "application/json"
+                          ],
+    "defaultOutputModes":  [
+                               "text"
+                           ],
+    "skills":  [
+                   {
+                       "id":  "nearest_location",
+                       "name":  "Get location",
+                       "description":  "Returns the ascii name of the closest location to the given lat/long in dec deg",
+                       "tags":  [
+                                    "location-lookup"
+                                ],
+                       "examples":  [
+                                        "{lat: 45.2212, lon: -76.1953}"
+                                    ]
+                   }
+               ],
+    "supportedInterfaces":  [
+                                {
+                                    "protocolBinding":  "JSONRPC",
+                                    "url":  "http://localhost:12000",
+                                    "protocolVersion":  "1.0"
+                                }
+                            ],
+    "preferredTransport":  "JSONRPC"
+}
+
+=== AI CORE ENDPOINTS ===
+/ : HTTP 200
+/health : HTTP 200
+{"status":"UP"}
+/agents : The remote server returned an error: (404) Not Found.
+/api/agents : HTTP 200
+[{"id":"http://127.0.0.1:5020","name":"Social media Posts generation Agent","url":"http://127.0.0.1:5020","status":"offline","agentMetrics":{}},{"id":"http://127.0.0.1:15046/structurize","name":"structuredtext-agent","url":"http://127.0.0.1:15046/structurize","status":"offline","agentMetrics":{}},{"id":"http://localhost:8091","name":"Explainit","url":"http://localhost:8091","status":"offline","agentMetrics":{}},{"id":"http://127.0.0.1:15048/translate","name":"translation-agent","url":"http://127.0.0.1:15048/translate","status":"offline","agentMetrics":{}},{"id":"http://127.0.0.1:15044/transcribe","name":"SpeechAgent","url":"http://127.0.0.1:15044/transcribe","status":"offline","agentMetrics":{}},{"id":"http://localhost:10001","name":"MIDAS Agent","url":"http://localhost:10001","status":"offline","agentMetrics":{}},{"id":"http://localhost:11000","name":"Dice Agent","url":"http://localhost:11000","status":"offline","agentMetrics":{}}]
+
+=== ACTIVE PORTS ===
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+::               12001         13684
+::               12000          8164
+::                9801         13684
+::                5672          7004
+0.0.0.0          15672          7004
+0.0.0.0           5672          7004
+
+
+PS C:\Users\f.nkutu>
