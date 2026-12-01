@@ -1,0 +1,253 @@
+=== 1. START MIDAS AGENT ===
+MIDAS PID: 25804
+Process exited.
+
+=== 2. STARTUP LOGS ===
+18:21:21.055 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: TypeConverterRegistrar
+18:21:21.056 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.http.netty.channel.converters.KQueueChannelOptionFactory] will not be loaded due to failing conditions:
+18:21:21.056 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [io.netty.channel.kqueue.KQueue] is not present
+18:21:21.057 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [io.micronaut.reactor.convert.$ReactorToRxJava3ConverterRegistrar$Definition] will not be loaded due to failing conditions:
+18:21:21.057 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [io.reactivex.rxjava3.core.Maybe] is not present
+18:21:21.057 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [io.micronaut.reactor.convert.$ReactorToRxJava2ConverterRegistrar$Definition] will not be loaded due to failing conditions:
+18:21:21.057 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [io.reactivex.Maybe] is not present
+18:21:21.058 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.http.converters.HttpConverterRegistrar null Definition: io.micronaut.http.converters.HttpConverterRegistrar
+18:21:21.058 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.jackson.databind.convert.JacksonConverterRegistrar null Definition: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar
+18:21:21.058 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.http.server.netty.converters.NettyConverters null Definition: io.micronaut.http.server.netty.converters.NettyConverters
+18:21:21.058 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.json.convert.JsonConverterRegistrar null Definition: io.micronaut.json.convert.JsonConverterRegistrar
+18:21:21.060 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.context.annotation.Prototype
+18:21:21.060 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.context.annotation.Prototype
+18:21:21.063 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<ResourceResolver T> resourceResolver
+18:21:21.063 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider null io.micronaut.inject.provider.BeanProviderDefinition@3373fa10
+18:21:21.064 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] for type: resourceResolver
+18:21:21.064 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.inject.provider.BeanProviderDefinition$1@409bf450] from definition [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] with qualifier [null]
+18:21:21.065 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.http.converters.HttpConverterRegistrar@55b699ef] from definition [Definition: io.micronaut.http.converters.HttpConverterRegistrar] with qualifier [null]
+18:21:21.066 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.http.converters.HttpConverterRegistrar@55b699ef for candidate: Definition: io.micronaut.http.converters.HttpConverterRegistrar with qualifier: null
+18:21:21.066 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.context.annotation.Prototype
+18:21:21.066 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.context.annotation.Prototype
+18:21:21.068 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<ObjectMapper T> objectMapper
+18:21:21.068 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider null io.micronaut.inject.provider.BeanProviderDefinition@3373fa10
+18:21:21.068 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] for type: objectMapper
+18:21:21.068 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.inject.provider.BeanProviderDefinition$1@4c371370] from definition [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] with qualifier [null]
+18:21:21.068 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.jackson.databind.convert.JacksonConverterRegistrar@145f66e3] from definition [Definition: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar] with qualifier [null]
+18:21:21.069 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar@145f66e3 for candidate: Definition: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar with qualifier: null
+18:21:21.069 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.context.annotation.Prototype
+18:21:21.069 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.context.annotation.Prototype
+18:21:21.070 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<MediaTypeCodecRegistry T> decoderRegistryProvider
+18:21:21.070 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider null io.micronaut.inject.provider.BeanProviderDefinition@3373fa10
+18:21:21.070 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] for type: decoderRegistryProvider
+18:21:21.070 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.inject.provider.BeanProviderDefinition$1@4135c3b] from definition [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] with qualifier [null]
+18:21:21.070 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<MessageBodyHandlerRegistry T> messageBodyHandlerRegistries
+18:21:21.070 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider null io.micronaut.inject.provider.BeanProviderDefinition@3373fa10
+18:21:21.071 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] for type: messageBodyHandlerRegistries
+18:21:21.071 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.inject.provider.BeanProviderDefinition$1@31304f14] from definition [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] with qualifier [null]
+18:21:21.071 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<ChannelOptionFactory T> channelOptionFactory
+18:21:21.072 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider null io.micronaut.inject.provider.BeanProviderDefinition@3373fa10
+18:21:21.072 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] for type: channelOptionFactory
+18:21:21.072 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.inject.provider.BeanProviderDefinition$1@2a4fb17b] from definition [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] with qualifier [null]
+18:21:21.072 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.http.server.netty.converters.NettyConverters@5c6648b0] from definition [Definition: io.micronaut.http.server.netty.converters.NettyConverters] with qualifier [null]
+18:21:21.072 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.http.server.netty.converters.NettyConverters@5c6648b0 for candidate: Definition: io.micronaut.http.server.netty.converters.NettyConverters with qualifier: null
+18:21:21.073 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.context.annotation.Prototype
+18:21:21.073 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.context.annotation.Prototype
+18:21:21.073 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<JsonMapper T> objectCodec
+18:21:21.073 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider null io.micronaut.inject.provider.BeanProviderDefinition@3373fa10
+18:21:21.074 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] for type: objectCodec
+18:21:21.074 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.inject.provider.BeanProviderDefinition$1@128d2484] from definition [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] with qualifier [null]
+18:21:21.074 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<BeanPropertyBinder T> beanPropertyBinder
+18:21:21.074 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider null io.micronaut.inject.provider.BeanProviderDefinition@3373fa10
+18:21:21.074 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] for type: beanPropertyBinder
+18:21:21.075 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.inject.provider.BeanProviderDefinition$1@7c7b252e] from definition [io.micronaut.inject.provider.BeanProviderDefinition@3373fa10] with qualifier [null]
+18:21:21.075 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.json.convert.JsonConverterRegistrar@4d5d943d] from definition [Definition: io.micronaut.json.convert.JsonConverterRegistrar] with qualifier [null]
+18:21:21.075 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.json.convert.JsonConverterRegistrar@4d5d943d for candidate: Definition: io.micronaut.json.convert.JsonConverterRegistrar with qualifier: null
+18:21:21.075 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found 4 bean registrations for type [typeConverterRegistrar]
+18:21:21.075 [main] DEBUG io.micronaut.context.DefaultBeanContext --   Definition: io.micronaut.http.converters.HttpConverterRegistrar null
+18:21:21.076 [main] DEBUG io.micronaut.context.DefaultBeanContext --   Definition: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar null
+18:21:21.076 [main] DEBUG io.micronaut.context.DefaultBeanContext --   Definition: io.micronaut.http.server.netty.converters.NettyConverters null
+18:21:21.076 [main] DEBUG io.micronaut.context.DefaultBeanContext --   Definition: io.micronaut.json.convert.JsonConverterRegistrar null
+18:21:21.085 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.buffer.netty.DefaultByteBufAllocatorConfiguration] will not be loaded due to failing conditions:
+18:21:21.085 [main] DEBUG io.micronaut.context.condition.Condition -- * Required property [netty.default.allocator] not present
+18:21:21.085 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: LoggingSystem
+18:21:21.086 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.logging.impl.Log4jLoggingSystem] will not be loaded due to failing conditions:
+18:21:21.086 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [org.apache.logging.log4j.core.config.Configurator] is not present
+18:21:21.086 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.logging.impl.LogbackLoggingSystem null Definition: io.micronaut.logging.impl.LogbackLoggingSystem
+18:21:21.087 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: Environment
+18:21:21.087 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.context.env.DefaultEnvironment @Primary io.micronaut.context.DefaultRuntimeBeanDefinition@5bf0d49
+18:21:21.087 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [io.micronaut.reactor.instrument.$ReactorAutomaticContextPropagation$Definition] will not be loaded due to failing conditions:
+18:21:21.089 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [io.micrometer.context.ContextRegistry] is not present
+18:21:21.098 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.simfront.midas.MIDASApplication@15de0b3c] from definition [Definition: com.simfront.midas.MIDASApplication] with qualifier [null]
+18:21:21.098 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: Environment environment
+18:21:21.099 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.context.env.DefaultEnvironment @Primary io.micronaut.context.DefaultRuntimeBeanDefinition@5bf0d49
+18:21:21.099 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.context.DefaultRuntimeBeanDefinition@5bf0d49] for type: environment
+18:21:21.100 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.context.DefaultApplicationContext$RuntimeConfiguredEnvironment@3e77a1ed] from definition [io.micronaut.context.DefaultRuntimeBeanDefinition@5bf0d49] with qualifier [@Primary]
+18:21:21.100 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Resolving beans for type: io.micronaut.logging.LoggingSystem
+18:21:21.101 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: LoggingSystem E
+18:21:21.101 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.logging.impl.LogbackLoggingSystem null Definition: io.micronaut.logging.impl.LogbackLoggingSystem
+18:21:21.103 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.logging.impl.LogbackLoggingSystem@2a5c8d3f] from definition [Definition: io.micronaut.logging.impl.LogbackLoggingSystem] with qualifier [null]
+18:21:21.103 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.logging.impl.LogbackLoggingSystem@2a5c8d3f for candidate: Definition: io.micronaut.logging.impl.LogbackLoggingSystem with qualifier: null
+
+=== 3. MIDAS DISCOVERY ===
+
+/.well-known/agent-card.json
+Unable to connect to the remote server
+
+/midas/.well-known/agent-card.json
+Unable to connect to the remote server
+
+/midas/ai/.well-known/agent-card.json
+Unable to connect to the remote server
+
+/midas/ai/health
+Unable to connect to the remote server
+
+=== 4. AI CORE REGISTRY ===
+{
+    "value":  [
+                  {
+                      "id":  "http://127.0.0.1:5020",
+                      "name":  "Social media Posts generation Agent",
+                      "url":  "http://127.0.0.1:5020",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15046/structurize",
+                      "name":  "structuredtext-agent",
+                      "url":  "http://127.0.0.1:15046/structurize",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:8091",
+                      "card":  {
+                                   "name":  "Explainit",
+                                   "description":  "Explains supplied evidence using caller-provided domain context. Does not route questions or retrieve data.",
+                                   "version":  "0.2.0",
+                                   "capabilities":  {
+                                                        "streaming":  false,
+                                                        "pushNotifications":  false,
+                                                        "extendedAgentCard":  false
+                                                    },
+                                   "defaultInputModes":  [
+                                                             "application/json"
+                                                         ],
+                                   "defaultOutputModes":  [
+                                                              "text/plain",
+                                                              "application/json"
+                                                          ],
+                                   "skills":  [
+                                                  {
+                                                      "id":  "explain-evidence",
+                                                      "name":  "Explain supplied evidence",
+                                                      "description":  "Accept question, evidence datasets, domain context, verified facts and limitations; return a grounded explanation.",
+                                                      "tags":  [
+                                                                   "explanation",
+                                                                   "evidence",
+                                                                   "analysis"
+                                                               ]
+                                                  }
+                                              ],
+                                   "supportedInterfaces":  [
+                                                               {
+                                                                   "protocolBinding":  "JSONRPC",
+                                                                   "url":  "http://localhost:8091/a2a",
+                                                                   "protocolVersion":  "1.0"
+                                                               }
+                                                           ],
+                                   "preferredTransport":  "JSONRPC"
+                               },
+                      "status":  "online",
+                      "lastSeen":  "2026-12-01T23:21:34.224498500Z",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15048/translate",
+                      "name":  "translation-agent",
+                      "url":  "http://127.0.0.1:15048/translate",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15044/transcribe",
+                      "name":  "SpeechAgent",
+                      "url":  "http://127.0.0.1:15044/transcribe",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:12000",
+                      "card":  {
+                                   "name":  "Location Agent",
+                                   "description":  "Returns the ascii name of the closest location to the given lat/long",
+                                   "version":  "1.0.0.Final",
+                                   "capabilities":  {
+                                                        "streaming":  true,
+                                                        "pushNotifications":  false,
+                                                        "extendedAgentCard":  false
+                                                    },
+                                   "defaultInputModes":  [
+                                                             "application/json"
+                                                         ],
+                                   "defaultOutputModes":  [
+                                                              "text"
+                                                          ],
+                                   "skills":  [
+                                                  {
+                                                      "id":  "nearest_location",
+                                                      "name":  "Get location",
+                                                      "description":  "Returns the ascii name of the closest location to the given lat/long in dec deg",
+                                                      "tags":  [
+                                                                   "location-lookup"
+                                                               ],
+                                                      "examples":  [
+                                                                       "{lat: 45.2212, lon: -76.1953}"
+                                                                   ]
+                                                  }
+                                              ],
+                                   "supportedInterfaces":  [
+                                                               {
+                                                                   "protocolBinding":  "JSONRPC",
+                                                                   "url":  "http://localhost:12000",
+                                                                   "protocolVersion":  "1.0"
+                                                               }
+                                                           ],
+                                   "preferredTransport":  "JSONRPC"
+                               },
+                      "status":  "online",
+                      "lastSeen":  "2026-12-01T23:21:34.208448200Z",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:10001",
+                      "name":  "MIDAS Agent",
+                      "url":  "http://localhost:10001",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:11000",
+                      "name":  "Dice Agent",
+                      "url":  "http://localhost:11000",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  }
+              ],
+    "Count":  8
+}
+
+=== COMPLETE ===
+PS C:\dev - Copy\midas-agent-orchestration\midas-microservice>
