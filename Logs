@@ -1,0 +1,527 @@
+C:\dev - Copy\ai-core-agent-registration\aicore>cd /d "C:\dev - Copy\ai-core-agent-registration\aicore" && (if not exist config mkdir config) && xcopy "src\main\config\*" "config\" /E /I /-Y && java -cp "target\classes;target\dependency\*" com.calian.aicore.AiCoreServiceApplication
+src\main\config\agents.txt
+src\main\config\command_dep_map.json
+src\main\config\command_to_agent_map.json
+src\main\config\config.json
+src\main\config\logging.xml
+5 File(s) copied
+ __  __ _                                  _
+|  \/  (_) ___ _ __ ___  _ __   __ _ _   _| |_
+| |\/| | |/ __| '__/ _ \| '_ \ / _` | | | | __|
+| |  | | | (__| | | (_) | | | | (_| | |_| | |_
+|_|  |_|_|\___|_|  \___/|_| |_|\__,_|\__,_|\__|
+08:57:18.398 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Reflectively retrieving hierarchy for class: interface javax.sql.DataSource
+08:57:18.403 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Reflectively retrieving hierarchy for class: class io.micronaut.configuration.jdbc.hikari.DatasourceFactory
+08:57:18.403 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Reflectively retrieving hierarchy for class: class io.micronaut.configuration.jdbc.hikari.DatasourceConfiguration
+08:57:18.416 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Environment deduction is using the default of: true
+08:57:18.420 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Starting environment io.micronaut.context.env.DefaultEnvironment@1e802ef9 for active names []
+08:57:18.426 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.context.env.yaml.YamlPropertySourceLoader@5c909414
+08:57:18.432 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.context.env.PropertiesPropertySourceLoader@79b06cab
+08:57:18.433 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.jackson.core.env.CloudFoundryVcapApplicationPropertySourceLoader@3eb7fc54
+08:57:18.435 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.jackson.core.env.JsonPropertySourceLoader@7f552bd3
+08:57:18.436 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.jackson.core.env.EnvJsonPropertySourceLoader@3c22fc4c
+08:57:18.437 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.jackson.core.env.CloudFoundryVcapServicesPropertySourceLoader@460d0a57
+08:57:18.437 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.context.env.yaml.YamlPropertySourceLoader@5c909414
+08:57:18.489 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.context.env.PropertiesPropertySourceLoader@79b06cab
+08:57:18.490 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.jackson.core.env.CloudFoundryVcapApplicationPropertySourceLoader@3eb7fc54
+08:57:18.491 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.jackson.core.env.JsonPropertySourceLoader@7f552bd3
+08:57:18.491 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.jackson.core.env.EnvJsonPropertySourceLoader@3c22fc4c
+08:57:18.491 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Reading property sources from loader: io.micronaut.jackson.core.env.CloudFoundryVcapServicesPropertySourceLoader@460d0a57
+08:57:18.499 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Processing property source: application convention: JAVA_PROPERTIES
+08:57:18.500 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Processing property source: env convention: ENVIRONMENT_VARIABLE
+08:57:18.501 [main] DEBUG io.micronaut.context.env.DefaultEnvironment -- Processing property source: system convention: JAVA_PROPERTIES
+08:57:18.502 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Starting BeanContext
+08:57:18.517 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: HttpClientRegistry
+08:57:18.518 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.http.client.netty.DefaultNettyHttpClientRegistry null Definition: io.micronaut.http.client.netty.DefaultNettyHttpClientRegistry
+08:57:18.519 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanCreatedEventListener
+08:57:18.520 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.web.router.version.VersionAwareRouterListener] will not be loaded due to failing conditions:
+08:57:18.520 [main] DEBUG io.micronaut.context.condition.Condition -- * Required property [micronaut.router.versioning.enabled] with value [true] not present
+08:57:18.522 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.context.propagation.instrument.execution.ExecutorServiceInstrumenter null Definition: io.micronaut.context.propagation.instrument.execution.ExecutorServiceInstrumenter
+08:57:18.528 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanInitializedEventListener
+08:57:18.528 [main] DEBUG io.micronaut.context.DefaultBeanContext -- No bean candidates found for type: BeanInitializedEventListener
+08:57:18.529 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Resolving beans for type: io.micronaut.core.convert.TypeConverter
+08:57:18.529 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: TypeConverter
+08:57:18.529 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.core.convert.TypeConverter null Definition: io.micronaut.core.convert.TypeConverter Factory: com.calian.sharedmodel.base.Converters#stringNodeItemIdTypeConverter
+08:57:18.536 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: Converters
+08:57:18.537 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class com.calian.sharedmodel.base.Converters null Definition: com.calian.sharedmodel.base.Converters
+08:57:18.537 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: com.calian.sharedmodel.base.Converters] for type: converters
+08:57:18.538 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.sharedmodel.base.Converters@d6e7bab] from definition [Definition: com.calian.sharedmodel.base.Converters] with qualifier [null]
+08:57:18.539 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.sharedmodel.base.Converters$$Lambda/0x00000000213725f0@62e7f11d] from definition [Definition: io.micronaut.core.convert.TypeConverter Factory: com.calian.sharedmodel.base.Converters#stringNodeItemIdTypeConverter] with qualifier [null]
+08:57:18.539 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: com.calian.sharedmodel.base.Converters$$Lambda/0x00000000213725f0@62e7f11d for candidate: Definition: io.micronaut.core.convert.TypeConverter Factory: com.calian.sharedmodel.base.Converters#stringNodeItemIdTypeConverter with qualifier: null
+08:57:18.539 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Resolving beans for type: io.micronaut.core.convert.TypeConverterRegistrar
+08:57:18.539 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: TypeConverterRegistrar
+08:57:18.541 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.http.netty.channel.converters.KQueueChannelOptionFactory] will not be loaded due to failing conditions:
+08:57:18.541 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [io.netty.channel.kqueue.KQueue] is not present
+08:57:18.541 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.reactor.convert.ReactorToRxJava3ConverterRegistrar] will not be loaded due to failing conditions:
+08:57:18.541 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [io.reactivex.rxjava3.core.Maybe] is not present
+08:57:18.541 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.http.converters.HttpConverterRegistrar null Definition: io.micronaut.http.converters.HttpConverterRegistrar
+08:57:18.541 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.http.server.netty.converters.NettyConverters null Definition: io.micronaut.http.server.netty.converters.NettyConverters
+08:57:18.541 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.jackson.databind.convert.JacksonConverterRegistrar null Definition: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar
+08:57:18.541 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.json.convert.JsonConverterRegistrar null Definition: io.micronaut.json.convert.JsonConverterRegistrar
+08:57:18.542 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.context.annotation.Prototype
+08:57:18.542 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.context.annotation.Prototype
+08:57:18.544 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<ResourceResolver T> resourceResolver
+08:57:18.544 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider @Any io.micronaut.inject.provider.BeanProviderDefinition@4d33f228
+08:57:18.544 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] for type: resourceResolver
+08:57:18.545 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [Provider(ResourceResolver T)] from definition [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] with qualifier [@Any]
+08:57:18.545 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<MessageBodyHandlerRegistry T> messageBodyHandlerRegistry
+08:57:18.545 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider @Any io.micronaut.inject.provider.BeanProviderDefinition@4d33f228
+08:57:18.545 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] for type: messageBodyHandlerRegistry
+08:57:18.545 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [Provider(MessageBodyHandlerRegistry T)] from definition [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] with qualifier [@Any]
+08:57:18.545 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.http.converters.HttpConverterRegistrar@10959ece] from definition [Definition: io.micronaut.http.converters.HttpConverterRegistrar] with qualifier [null]
+08:57:18.546 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.http.converters.HttpConverterRegistrar@10959ece for candidate: Definition: io.micronaut.http.converters.HttpConverterRegistrar with qualifier: null
+08:57:18.546 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.context.annotation.Prototype
+08:57:18.546 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.context.annotation.Prototype
+08:57:18.546 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<ChannelOptionFactory T> channelOptionFactory
+08:57:18.546 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider @Any io.micronaut.inject.provider.BeanProviderDefinition@4d33f228
+08:57:18.546 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] for type: channelOptionFactory
+08:57:18.546 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [Provider(ChannelOptionFactory T)] from definition [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] with qualifier [@Any]
+08:57:18.546 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.http.server.netty.converters.NettyConverters@3a6bb9bf] from definition [Definition: io.micronaut.http.server.netty.converters.NettyConverters] with qualifier [null]
+08:57:18.546 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.http.server.netty.converters.NettyConverters@3a6bb9bf for candidate: Definition: io.micronaut.http.server.netty.converters.NettyConverters with qualifier: null
+08:57:18.547 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.context.annotation.Prototype
+08:57:18.547 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.context.annotation.Prototype
+08:57:18.550 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<ObjectMapper T> objectMapper
+08:57:18.550 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider @Any io.micronaut.inject.provider.BeanProviderDefinition@4d33f228
+08:57:18.550 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] for type: objectMapper
+08:57:18.550 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [Provider(ObjectMapper T)] from definition [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] with qualifier [@Any]
+08:57:18.550 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.jackson.databind.convert.JacksonConverterRegistrar@2e55dd0c] from definition [Definition: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar] with qualifier [null]
+08:57:18.551 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar@2e55dd0c for candidate: Definition: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar with qualifier: null
+08:57:18.551 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.context.annotation.Prototype
+08:57:18.551 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.context.annotation.Prototype
+08:57:18.551 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<JsonMapper T> objectCodec
+08:57:18.551 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider @Any io.micronaut.inject.provider.BeanProviderDefinition@4d33f228
+08:57:18.551 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] for type: objectCodec
+08:57:18.551 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [Provider(JsonMapper T)] from definition [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] with qualifier [@Any]
+08:57:18.552 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: BeanProvider<BeanPropertyBinder T> beanPropertyBinder
+08:57:18.552 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.context.BeanProvider @Any io.micronaut.inject.provider.BeanProviderDefinition@4d33f228
+08:57:18.552 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] for type: beanPropertyBinder
+08:57:18.552 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [Provider(BeanPropertyBinder T)] from definition [io.micronaut.inject.provider.BeanProviderDefinition@4d33f228] with qualifier [@Any]
+08:57:18.552 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.json.convert.JsonConverterRegistrar@74455848] from definition [Definition: io.micronaut.json.convert.JsonConverterRegistrar] with qualifier [null]
+08:57:18.552 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.json.convert.JsonConverterRegistrar@74455848 for candidate: Definition: io.micronaut.json.convert.JsonConverterRegistrar with qualifier: null
+08:57:18.553 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found 4 bean registrations for type [typeConverterRegistrar]
+08:57:18.553 [main] DEBUG io.micronaut.context.DefaultBeanContext --   Definition: io.micronaut.http.converters.HttpConverterRegistrar null
+08:57:18.553 [main] DEBUG io.micronaut.context.DefaultBeanContext --   Definition: io.micronaut.http.server.netty.converters.NettyConverters null
+08:57:18.553 [main] DEBUG io.micronaut.context.DefaultBeanContext --   Definition: io.micronaut.jackson.databind.convert.JacksonConverterRegistrar null
+08:57:18.553 [main] DEBUG io.micronaut.context.DefaultBeanContext --   Definition: io.micronaut.json.convert.JsonConverterRegistrar null
+08:57:18.579 [main] DEBUG io.micronaut.core.beans.DefaultBeanIntrospector -- Found BeanIntrospection for type: class io.micronaut.health.HeartbeatDiscoveryClientCondition,
+08:57:18.580 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: DiscoveryClient
+08:57:18.580 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.discovery.DefaultCompositeDiscoveryClient null Definition: io.micronaut.discovery.DefaultCompositeDiscoveryClient
+08:57:18.581 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.health.HeartbeatTask] will not be loaded due to failing conditions:
+08:57:18.582 [main] DEBUG io.micronaut.context.condition.Condition -- * Heartbeat not enabled since no Discovery client active
+08:57:18.582 [main] DEBUG io.micronaut.context.condition.Condition -- * Custom condition [class io.micronaut.health.HeartbeatDiscoveryClientCondition] failed evaluation
+08:57:18.582 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: EmbeddedServer
+08:57:18.582 [main] DEBUG io.micronaut.context.DefaultBeanContext --   interface io.micronaut.http.server.netty.NettyEmbeddedServer null Definition: io.micronaut.http.server.netty.NettyEmbeddedServer Factory: io.micronaut.http.server.netty.DefaultNettyEmbeddedServerFactory#buildDefaultServer
+08:57:18.584 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Resolving beans for type: <Scheduled> io.micronaut.context.processor.ExecutableMethodProcessor
+08:57:18.586 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: ExecutableMethodProcessor
+08:57:18.587 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.scheduling.processor.ScheduledMethodProcessor null Definition: io.micronaut.scheduling.processor.ScheduledMethodProcessor
+08:57:18.587 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.runtime.beans.MapperMethodProcessor null Definition: io.micronaut.runtime.beans.MapperMethodProcessor
+08:57:18.589 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: TaskExceptionHandler<? T, ? E> taskExceptionHandler
+08:57:18.590 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.scheduling.DefaultTaskExceptionHandler null Definition: io.micronaut.scheduling.DefaultTaskExceptionHandler
+08:57:18.590 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: io.micronaut.scheduling.DefaultTaskExceptionHandler] for type: taskExceptionHandler
+08:57:18.590 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.scheduling.DefaultTaskExceptionHandler@49c7b90e] from definition [Definition: io.micronaut.scheduling.DefaultTaskExceptionHandler] with qualifier [null]
+08:57:18.592 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.scheduling.processor.ScheduledMethodProcessor@67c33749] from definition [Definition: io.micronaut.scheduling.processor.ScheduledMethodProcessor] with qualifier [null]
+08:57:18.592 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.scheduling.processor.ScheduledMethodProcessor@67c33749 for candidate: Definition: io.micronaut.scheduling.processor.ScheduledMethodProcessor with qualifier: <Scheduled>
+08:57:18.592 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.buffer.netty.DefaultByteBufAllocatorConfiguration] will not be loaded due to failing conditions:
+08:57:18.593 [main] DEBUG io.micronaut.context.condition.Condition -- * Required property [netty.default.allocator] not present
+08:57:18.593 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: LoggingSystem
+08:57:18.593 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.logging.impl.Log4jLoggingSystem] will not be loaded due to failing conditions:
+08:57:18.593 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [org.apache.logging.log4j.core.config.Configurator] is not present
+08:57:18.593 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: LoggersEndpoint
+08:57:18.593 [main] DEBUG io.micronaut.core.beans.DefaultBeanIntrospector -- Found BeanIntrospection for type: class io.micronaut.management.endpoint.EndpointEnabledCondition,
+08:57:18.594 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.management.endpoint.loggers.LoggersEndpoint] will not be loaded due to failing conditions:
+08:57:18.594 [main] DEBUG io.micronaut.context.condition.Condition -- * Custom condition [class io.micronaut.management.endpoint.EndpointEnabledCondition] failed evaluation
+08:57:18.594 [main] DEBUG io.micronaut.context.DefaultBeanContext -- No bean candidates found for type: LoggersEndpoint
+08:57:18.594 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.management.endpoint.loggers.impl.LogbackLoggingSystem] will not be loaded due to failing conditions:
+08:57:18.594 [main] DEBUG io.micronaut.context.condition.Condition -- * No bean of type [io.micronaut.management.endpoint.loggers.LoggersEndpoint] present within context
+08:57:18.594 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.management.endpoint.loggers.impl.Log4jLoggingSystem] will not be loaded due to failing conditions:
+08:57:18.595 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [org.apache.logging.log4j.core.LoggerContext] is not present
+08:57:18.595 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.logging.impl.LogbackLoggingSystem null Definition: io.micronaut.logging.impl.LogbackLoggingSystem
+08:57:18.595 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: Environment
+08:57:18.595 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.context.env.DefaultEnvironment @Primary io.micronaut.context.DefaultRuntimeBeanDefinition@bd4dc25
+08:57:18.595 [main] DEBUG io.micronaut.core.beans.DefaultBeanIntrospector -- Found BeanIntrospection for type: class io.micronaut.jdbc.JdbcDataSourceEnabled,
+08:57:18.597 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.reactor.instrument.ReactorAutomaticContextPropagation] will not be loaded due to failing conditions:
+08:57:18.597 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [io.micrometer.context.ContextRegistry] is not present
+08:57:18.599 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: JDBCConfiguration jJDBCConfiguration
+08:57:18.602 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class com.calian.jdbc.JDBCConfiguration null Definition: com.calian.jdbc.JDBCConfiguration
+08:57:18.602 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: com.calian.jdbc.JDBCConfiguration] for type: jJDBCConfiguration
+08:57:18.610 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.jdbc.JDBCConfiguration@2c35e847] from definition [Definition: com.calian.jdbc.JDBCConfiguration] with qualifier [null]
+08:57:18.610 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.aicore.AiCoreJDBCFactory@7bd4937b] from definition [Definition: com.calian.aicore.AiCoreJDBCFactory] with qualifier [null]
+08:57:18.611 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: AiCoreService service
+08:57:18.611 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class com.calian.aicore.AiCoreService null Definition: com.calian.aicore.AiCoreService
+08:57:18.611 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: com.calian.aicore.AiCoreService] for type: service
+08:57:18.704 [main] INFO com.calian.common.lib.rabbitmq.RabbitMQConfig -- Reading config file :config\config.json  From directory C:\dev - Copy\ai-core-agent-registration\aicore
+08:57:18.704 [main] INFO com.calian.common.lib.rabbitmq.RabbitMQConfig -- Rabbit Configuration read
+08:57:18.952 [main] INFO com.calian.common.lib.rabbitmq.RabbitMQConfig -- Rabbit Configuration converted to object
+08:57:18.954 [main] INFO com.calian.basemicroservice.BaseMicroservice -- Initializing Base Config...
+08:57:18.955 [main] INFO com.calian.basemicroservice.BaseMicroservice -- Setting model versions...
+08:57:18.957 [main] INFO com.calian.basemicroservice.BaseMicroservice -- Initializing TLS Configuration...
+08:57:19.259 [main] INFO com.calian.basemicroservice.BaseMicroservice -- TLS Configuration initialized!
+08:57:19.262 [main] INFO com.calian.aicore.AiCoreService -- AiCoreService is up and running
+08:57:19.262 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: HeartbeatService jHeartbeatService
+08:57:19.263 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class com.calian.basemicroservice.HeartbeatService null Definition: com.calian.basemicroservice.HeartbeatService
+08:57:19.263 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: com.calian.basemicroservice.HeartbeatService] for type: jHeartbeatService
+08:57:19.264 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.basemicroservice.HeartbeatService@40c80397] from definition [Definition: com.calian.basemicroservice.HeartbeatService] with qualifier [null]
+08:57:19.264 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: AiCoreMSDBManager jAiCoreDBManager
+08:57:19.264 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class com.calian.aicore.AiCoreMSDBManager null Definition: com.calian.aicore.AiCoreMSDBManager
+08:57:19.265 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: com.calian.aicore.AiCoreMSDBManager] for type: jAiCoreDBManager
+08:57:19.273 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: AiCoreJDBCFactory factory
+08:57:19.274 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class com.calian.aicore.AiCoreJDBCFactory null Definition: com.calian.aicore.AiCoreJDBCFactory
+08:57:19.274 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: com.calian.aicore.AiCoreJDBCFactory] for type: factory
+08:57:19.447 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: set sql_mode=CONCAT(@@sql_mode,',STRICT_TRANS_TABLES'),session_track_system_variables = CONCAT(@@global.session_track_system_variables,',tx_isolation'),NAMES utf8mb4
+08:57:19.447 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: CREATE DATABASE IF NOT EXISTS `db_aicore`
+08:57:19.447 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: USE `db_aicore`
+08:57:19.448 [main] DEBUG org.mariadb.jdbc.message.server.OkPacket -- System variable change:  character_set_client = utf8mb4
+08:57:19.448 [main] DEBUG org.mariadb.jdbc.message.server.OkPacket -- System variable change:  character_set_results = utf8mb4
+08:57:19.448 [main] DEBUG org.mariadb.jdbc.message.server.OkPacket -- System variable change:  character_set_connection = utf8mb4
+08:57:19.451 [main] DEBUG org.mariadb.jdbc.message.server.OkPacket -- Database change: is 'db_aicore'
+08:57:19.454 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: set autocommit=0
+08:57:19.455 [main] DEBUG org.mariadb.jdbc.message.server.OkPacket -- System variable change:  autocommit = OFF
+08:57:19.455 [main] INFO com.calian.aicore.AiCoreJDBCFactory -- JDBC database connection is successful!
+08:57:19.475 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: CREATE TABLE IF NOT EXISTS microservice_params (id BIGINT NOT NULL, object LONGTEXT, PRIMARY KEY (id))
+08:57:19.476 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: CREATE TABLE IF NOT EXISTS start_ids (id BIGINT NOT NULL, object LONGTEXT, PRIMARY KEY (id))
+08:57:19.477 [main] INFO com.calian.aicore.AiCoreJDBCFactory -- Successfully created JDBC Processor
+08:57:19.502 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.aicore.AiCoreMSDBManager@67427b69] from definition [Definition: com.calian.aicore.AiCoreMSDBManager] with qualifier [null]
+08:57:19.502 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: AgentBoard jAgentBoardMetrics
+08:57:19.503 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class com.calian.aicore.ui.AgentBoard null Definition: com.calian.aicore.ui.AgentBoard
+08:57:19.503 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: com.calian.aicore.ui.AgentBoard] for type: jAgentBoardMetrics
+08:57:19.503 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.aicore.ui.AgentBoard@78461bc4] from definition [Definition: com.calian.aicore.ui.AgentBoard] with qualifier [null]
+08:57:19.504 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: ClientBoard jClientBoardMetrics
+08:57:19.504 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class com.calian.aicore.ui.ClientBoard null Definition: com.calian.aicore.ui.ClientBoard
+08:57:19.504 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: com.calian.aicore.ui.ClientBoard] for type: jClientBoardMetrics
+08:57:19.505 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.aicore.ui.ClientBoard@64f857e7] from definition [Definition: com.calian.aicore.ui.ClientBoard] with qualifier [null]
+08:57:19.506 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.aicore.AiCoreService@1095f122] from definition [Definition: com.calian.aicore.AiCoreService] with qualifier [null]
+08:57:19.506 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: SELECT * FROM microservice_params
+08:57:19.510 [main] INFO com.calian.basemicroservice.HeartbeatService -- Heartbeat Service starting... [AICORE:::fc9fa792-96cc-454c-8428-ed293ea4559c]
+08:57:19.532 [sds-mdns-127.0.0.1] DEBUG javax.jmdns.impl.JmDNSImpl -- JmDNS instance created
+08:57:19.548 [sds-mdns-127.0.0.1] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. registering service type: _SFMS._tcp.local. as: _SFMS._tcp.local.
+08:57:19.549 [sds-mdns-127.0.0.1] DEBUG javax.jmdns.impl.JmDNSImpl -- registerService() JmDNS registered service as [ServiceInfoImpl@775438635 name: 'AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.' address: 'localhost/127.0.0.1:12345 null:12345 ' status: 'DNS: 127-0-0-1.local. [localhost/127.0.0.1] state: probing 1 task: Prober(127-0-0-1.local.) state: probing 1', has data
+        UUID: fc9fa792-96cc-454c-8428-ed293ea4559c]
+08:57:19.549 [sds-mdns-127.0.0.1] INFO com.calian.sds.lib.SDSDiscoveryBinding -- mDNS discovery active on 127.0.0.1
+08:57:19.596 [main] DEBUG com.calian.common.lib.lc.runtime.validation.TimedAsyncHttpRequester -- Setting ssl context...
+08:57:19.631 [main] INFO com.calian.common.lib.lc.runtime.validation.LifecycleMonitor -- Performing initial licence check...
+08:57:19.818 [main] ERROR com.calian.common.lib.lc.runtime.validation.Lifecycle -- Unexpected framework error.
+java.lang.NoSuchMethodError: 'com.fasterxml.jackson.databind.JsonNode com.calian.common.lib.serialization.JsonObjectParser.asJSONNode(java.lang.String)'
+        at com.calian.common.lib.lc.runtime.validation.Lifecycle.checkApplicationExpiry(Lifecycle.java:206)
+        at com.calian.common.lib.lc.runtime.validation.LifecycleMonitor.<init>(LifecycleMonitor.java:55)
+        at com.calian.common.lib.lc.runtime.validation.LifecycleManager.createMonitor(LifecycleManager.java:43)
+        at com.calian.basemicroservice.BaseMicroservice.initializeMicroservice(BaseMicroservice.java:209)
+        at com.calian.aicore.AiCoreService.initializeMicroservice(AiCoreService.java:103)
+        at com.calian.aicore.AiCoreServiceApplication.<init>(AiCoreServiceApplication.java:25)
+        at com.calian.aicore.$AiCoreServiceApplication$Definition.instantiate(Unknown Source)
+        at io.micronaut.context.DefaultBeanContext.resolveByBeanFactory(DefaultBeanContext.java:2383)
+        at io.micronaut.context.DefaultBeanContext.createRegistration(DefaultBeanContext.java:3398)
+        at io.micronaut.context.SingletonScope.getOrCreate(SingletonScope.java:80)
+        at io.micronaut.context.DefaultBeanContext.intializeEagerBean(DefaultBeanContext.java:3257)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBean(DefaultBeanContext.java:2860)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBean(DefaultBeanContext.java:2833)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBeans(DefaultBeanContext.java:2184)
+        at io.micronaut.context.DefaultBeanContext.initializeContext(DefaultBeanContext.java:2109)
+        at io.micronaut.context.DefaultBeanContext.configureAndStartContext(DefaultBeanContext.java:3641)
+        at io.micronaut.context.DefaultBeanContext.start(DefaultBeanContext.java:400)
+        at io.micronaut.context.DefaultApplicationContext.start(DefaultApplicationContext.java:300)
+        at io.micronaut.runtime.Micronaut.start(Micronaut.java:77)
+        at io.micronaut.runtime.Micronaut.run(Micronaut.java:354)
+        at io.micronaut.runtime.Micronaut.run(Micronaut.java:340)
+        at com.calian.aicore.AiCoreServiceApplication.main(AiCoreServiceApplication.java:33)
+08:57:20.548 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing 127-0-0-1.local.
+08:57:20.551 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing #probing 1
+08:57:20.552 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.
+08:57:20.555 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing #probing 1
+08:57:20.555 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:1 answers:0 authorities:1 additionals:0
+08:57:20.558 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle query: dns[query,127.0.0.1:5353, length=49, id=0x0, questions=1, authorities=1
+questions:
+        [AllRecords@630126960 type: TYPE_ANY index 255, class: CLASS_IN index 1, name: 127-0-0-1.local.]
+authorities:
+        [IPv4Address@257503010 type: TYPE_A index 1, class: CLASS_IN index 1, name: 127-0-0-1.local. ttl: '3598/3599' address: '127.0.0.1']]
+08:57:20.559 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:1 answers:0 authorities:1 additionals:0
+08:57:20.559 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle query: dns[query,127.0.0.1:5353, length=108, id=0x0, questions=1, authorities=1
+questions:
+        [AllRecords@1555271513 type: TYPE_ANY index 255, class: CLASS_IN index 1, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.]
+authorities:
+        [Service@1492329389 type: TYPE_SRV index 33, class: CLASS_IN index 1, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3598/3599' server: '127-0-0-1.local.:12345']]
+08:57:21.547 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing 127-0-0-1.local.
+08:57:21.547 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing #probing 2
+08:57:21.548 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:1 answers:0 authorities:1 additionals:0
+08:57:21.548 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle query: dns[query,127.0.0.1:5353, length=49, id=0x0, questions=1, authorities=1
+questions:
+        [AllRecords@170473138 type: TYPE_ANY index 255, class: CLASS_IN index 1, name: 127-0-0-1.local.]
+authorities:
+        [IPv4Address@1906496055 type: TYPE_A index 1, class: CLASS_IN index 1, name: 127-0-0-1.local. ttl: '3600/3600' address: '127.0.0.1']]
+08:57:21.552 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.
+08:57:21.552 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing #probing 2
+08:57:21.552 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:1 answers:0 authorities:1 additionals:0
+08:57:21.553 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle query: dns[query,127.0.0.1:5353, length=108, id=0x0, questions=1, authorities=1
+questions:
+        [AllRecords@824922653 type: TYPE_ANY index 255, class: CLASS_IN index 1, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.]
+authorities:
+        [Service@1887760862 type: TYPE_SRV index 33, class: CLASS_IN index 1, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3600/3600' server: '127-0-0-1.local.:12345']]
+08:57:22.548 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing 127-0-0-1.local.
+08:57:22.548 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing #probing 3
+08:57:22.549 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:1 answers:0 authorities:1 additionals:0
+08:57:22.557 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle query: dns[query,127.0.0.1:5353, length=49, id=0x0, questions=1, authorities=1
+questions:
+        [AllRecords@870041050 type: TYPE_ANY index 255, class: CLASS_IN index 1, name: 127-0-0-1.local.]
+authorities:
+        [IPv4Address@1418693372 type: TYPE_A index 1, class: CLASS_IN index 1, name: 127-0-0-1.local. ttl: '3599/3600' address: '127.0.0.1']]
+08:57:22.557 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.
+08:57:22.558 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Prober(127-0-0-1.local.).run() JmDNS probing #probing 3
+08:57:22.558 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:1 answers:0 authorities:1 additionals:0
+08:57:22.558 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle query: dns[query,127.0.0.1:5353, length=108, id=0x0, questions=1, authorities=1
+questions:
+        [AllRecords@1063227850 type: TYPE_ANY index 255, class: CLASS_IN index 1, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.]
+authorities:
+        [Service@1744997886 type: TYPE_SRV index 33, class: CLASS_IN index 1, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3600/3600' server: '127-0-0-1.local.:12345']]
+08:57:23.557 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Announcer(127-0-0-1.local.).run() JmDNS announcing 127-0-0-1.local.
+08:57:23.558 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Announcer(127-0-0-1.local.).run() JmDNS announcing #announcing 1
+08:57:23.559 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:0 answers:1 authorities:0 additionals:0
+08:57:23.559 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Announcer(127-0-0-1.local.).run() JmDNS announcing AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.
+08:57:23.559 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Announcer(127-0-0-1.local.).run() JmDNS announcing #announcing 1
+08:57:23.559 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response: [IPv4Address@317315822 type: TYPE_A index 1, class: CLASS_IN index 1-unique, name: 127-0-0-1.local. ttl: '3600/3600' address: '127.0.0.1']
+08:57:23.559 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response cached record: null
+08:57:23.559 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:0 answers:3 authorities:0 additionals:0
+08:57:23.560 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response: [Pointer@1151609722 type: TYPE_PTR index 12, class: CLASS_IN index 1, name: _SFMS._tcp.local. ttl: '3600/3600' alias: 'AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.']
+08:57:23.560 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response cached record: null
+08:57:23.560 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. registering service type: _SFMS._tcp.local. as: _SFMS._tcp.local.
+08:57:23.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response: [Service@1269442724 type: TYPE_SRV index 33, class: CLASS_IN index 1-unique, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3599/3600' server: '127-0-0-1.local.:12345']
+08:57:23.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response cached record: null
+08:57:23.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response: [Text@783299920 type: TYPE_TXT index 16, class: CLASS_IN index 1-unique, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3599/3600' text: ')UUID=fc9fa792-96...']
+08:57:23.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response cached record: null
+08:57:24.557 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Announcer(127-0-0-1.local.).run() JmDNS announcing 127-0-0-1.local.
+08:57:24.557 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Announcer(127-0-0-1.local.).run() JmDNS announcing #announcing 2
+08:57:24.558 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:0 answers:1 authorities:0 additionals:0
+08:57:24.558 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response: [IPv4Address@945762933 type: TYPE_A index 1, class: CLASS_IN index 1-unique, name: 127-0-0-1.local. ttl: '3600/3600' address: '127.0.0.1']
+08:57:24.558 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response cached record: [IPv4Address@317315822 type: TYPE_A index 1, class: CLASS_IN index 1-unique, name: 127-0-0-1.local. ttl: '3599/3600' address: '127.0.0.1']
+08:57:24.560 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Announcer(127-0-0-1.local.).run() JmDNS announcing AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.
+08:57:24.560 [JmDNS(127-0-0-1.local.).State.Timer] DEBUG javax.jmdns.impl.tasks.state.DNSStateTask -- Announcer(127-0-0-1.local.).run() JmDNS announcing #announcing 2
+08:57:24.560 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.DNSIncoming -- DNSIncoming() questions:0 answers:3 authorities:0 additionals:0
+08:57:24.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response: [Pointer@1790274433 type: TYPE_PTR index 12, class: CLASS_IN index 1, name: _SFMS._tcp.local. ttl: '3599/3600' alias: 'AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.']
+08:57:24.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response cached record: [Pointer@1151609722 type: TYPE_PTR index 12, class: CLASS_IN index 1, name: _SFMS._tcp.local. ttl: '3598/3600' alias: 'AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local.']
+08:57:24.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. registering service type: _SFMS._tcp.local. as: _SFMS._tcp.local.
+08:57:24.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response: [Service@1891668347 type: TYPE_SRV index 33, class: CLASS_IN index 1-unique, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3599/3600' server: '127-0-0-1.local.:12345']
+08:57:24.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response cached record: [Service@1269442724 type: TYPE_SRV index 33, class: CLASS_IN index 1-unique, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3598/3600' server: '127-0-0-1.local.:12345']
+08:57:24.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response: [Text@1601515654 type: TYPE_TXT index 16, class: CLASS_IN index 1-unique, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3599/3600' text: ')UUID=fc9fa792-96...']
+08:57:24.561 [SocketListener(127-0-0-1.local.)] DEBUG javax.jmdns.impl.JmDNSImpl -- 127-0-0-1.local. handle response cached record: [Text@783299920 type: TYPE_TXT index 16, class: CLASS_IN index 1-unique, name: AICORE-fc9fa792-96cc-454c-8428-ed293ea4559c._SFMS._tcp.local. ttl: '3598/3600' text: ')UUID=fc9fa792-96...']
+08:57:24.820 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: SELECT * FROM microservice_params
+08:57:24.821 [main] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: SELECT * FROM start_ids
+08:57:24.884 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: DELETE FROM start_ids WHERE id = 10010000000
+08:57:24.890 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: COMMIT
+08:57:24.893 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: SELECT * FROM start_ids WHERE id = 10010000000
+08:57:24.899 [main] DEBUG com.rabbitmq.client.impl.ConsumerWorkService -- Creating executor service with 16 thread(s) for consumer work service
+08:57:24.902 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: INSERT INTO start_ids (id, object) VALUES (?, ?) ON DUPLICATE KEY UPDATE object=?
+08:57:24.905 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: COMMIT
+08:57:24.984 [main] INFO com.calian.basemicroservice.BaseMicroservice -- AICORE RabbitMQ Sender Up
+08:57:24.985 [main] INFO com.calian.basemicroservice.BaseMicroservice -- AICORE RabbitMQ Receiver Up
+08:57:24.985 [main] INFO com.calian.basemicroservice.BaseMicroservice -- AICORE RabbitMQ Connection Parameters ::: [exchange = AI_CORE_EXCHANGE]
+08:57:24.990 [main] INFO com.calian.basemicroservice.BaseMicroservice -- Sending Context Request : AICORE_CTX
+08:57:24.992 [main] DEBUG com.calian.jdbc.databasemanager.JDBCBaseDBManager -- Processing ContextNotification
+08:57:24.994 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: DELETE FROM start_ids WHERE id = 10010000000
+08:57:24.994 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: COMMIT
+08:57:24.996 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: SELECT * FROM start_ids WHERE id = 10010000000
+08:57:24.996 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: INSERT INTO start_ids (id, object) VALUES (?, ?) ON DUPLICATE KEY UPDATE object=?
+08:57:24.997 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: COMMIT
+08:57:25.006 [main] DEBUG com.calian.common.lib.rabbitmq.BaseComm -- Transferring class com.calian.objmodel.base.bto.model.notification.ContextNotification AICORE.context 706 bytes
+08:57:25.011 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: DELETE FROM start_ids WHERE id = 10010000000
+08:57:25.012 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: COMMIT
+08:57:25.013 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: SELECT * FROM start_ids WHERE id = 10010000000
+08:57:25.013 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: INSERT INTO start_ids (id, object) VALUES (?, ?) ON DUPLICATE KEY UPDATE object=?
+08:57:25.014 [Thread-5] DEBUG org.mariadb.jdbc.client.impl.StandardClient -- execute query: COMMIT
+08:57:25.085 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Initialized A2ACardResolver with cardUrl=http://localhost:11000/.well-known/agent-card.json
+08:57:25.085 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Fetching agent card from URL: http://localhost:11000/.well-known/agent-card.json
+08:57:25.120 [main] DEBUG com.calian.aicore.clientagent.ClientAgentHandler -- Adding agent to pending: Dice Agent
+08:57:25.124 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Initialized A2ACardResolver with cardUrl=http://127.0.0.1:15044/transcribe/.well-known/agent-card.json
+08:57:25.124 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Fetching agent card from URL: http://127.0.0.1:15044/transcribe/.well-known/agent-card.json
+08:57:25.128 [main] DEBUG com.calian.aicore.clientagent.ClientAgentHandler -- Adding agent to pending: SpeechAgent
+08:57:25.131 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Initialized A2ACardResolver with cardUrl=http://127.0.0.1:5020/.well-known/agent-card.json
+08:57:25.131 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Fetching agent card from URL: http://127.0.0.1:5020/.well-known/agent-card.json
+08:57:25.134 [main] DEBUG com.calian.aicore.clientagent.ClientAgentHandler -- Adding agent to pending: Social media Posts generation Agent
+08:57:25.136 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Initialized A2ACardResolver with cardUrl=http://127.0.0.1:15048/translate/.well-known/agent-card.json
+08:57:25.136 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Fetching agent card from URL: http://127.0.0.1:15048/translate/.well-known/agent-card.json
+08:57:25.139 [main] DEBUG com.calian.aicore.clientagent.ClientAgentHandler -- Adding agent to pending: translation-agent
+08:57:25.142 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Initialized A2ACardResolver with cardUrl=http://127.0.0.1:15046/structurize/.well-known/agent-card.json
+08:57:25.143 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Fetching agent card from URL: http://127.0.0.1:15046/structurize/.well-known/agent-card.json
+08:57:25.147 [main] DEBUG com.calian.aicore.clientagent.ClientAgentHandler -- Adding agent to pending: structuredtext-agent
+08:57:25.150 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Initialized A2ACardResolver with cardUrl=http://localhost:10001/.well-known/agent-card.json
+08:57:25.150 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Fetching agent card from URL: http://localhost:10001/.well-known/agent-card.json
+08:57:25.153 [main] DEBUG com.calian.aicore.clientagent.ClientAgentHandler -- Adding agent to pending: MIDAS Agent
+08:57:25.156 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Initialized A2ACardResolver with cardUrl=http://localhost:8091/.well-known/agent-card.json
+08:57:25.156 [main] DEBUG org.a2aproject.sdk.client.http.A2ACardResolver -- Fetching agent card from URL: http://localhost:8091/.well-known/agent-card.json
+08:57:25.159 [main] DEBUG com.calian.aicore.clientagent.ClientAgentHandler -- Adding agent to pending: Explainit
+08:57:25.186 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.Observable
+08:57:25.187 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.Observable is not present
+08:57:25.187 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class reactor.core.publisher.Flux
+08:57:25.254 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class reactor.core.publisher.Flux
+08:57:25.254 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class kotlinx.coroutines.flow.Flow
+08:57:25.254 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class kotlinx.coroutines.flow.Flow is not present
+08:57:25.254 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.rxjava3.core.Flowable
+08:57:25.254 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.rxjava3.core.Flowable is not present
+08:57:25.254 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.rxjava3.core.Observable
+08:57:25.254 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.rxjava3.core.Observable is not present
+08:57:25.254 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.core.async.publisher.CompletableFuturePublisher
+08:57:25.255 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.core.async.publisher.CompletableFuturePublisher
+08:57:25.256 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.core.async.publisher.Publishers$JustPublisher
+08:57:25.257 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.core.async.publisher.Publishers$JustPublisher
+08:57:25.257 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.core.async.publisher.Publishers$JustThrowPublisher
+08:57:25.257 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.core.async.publisher.Publishers$JustThrowPublisher
+08:57:25.257 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.Single
+08:57:25.257 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.Single is not present
+08:57:25.258 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class reactor.core.publisher.Mono
+08:57:25.283 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class reactor.core.publisher.Mono
+08:57:25.283 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.Maybe
+08:57:25.283 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.Maybe is not present
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.rxjava3.core.Single
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.rxjava3.core.Single is not present
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.rxjava3.core.Maybe
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.rxjava3.core.Maybe is not present
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.Completable
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.Completable is not present
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.reactivex.rxjava3.core.Completable
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class io.reactivex.rxjava3.core.Completable is not present
+08:57:25.285 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class io.micronaut.core.async.subscriber.Completable
+08:57:25.286 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Successfully loaded class io.micronaut.core.async.subscriber.Completable
+08:57:25.323 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Attempting to dynamically load class kotlinx.coroutines.reactor.ReactorContext
+08:57:25.323 [main] DEBUG io.micronaut.core.reflect.ClassUtils -- Class kotlinx.coroutines.reactor.ReactorContext is not present
+08:57:25.337 [main] DEBUG io.netty.util.internal.logging.InternalLoggerFactory -- Using SLF4J as the default logging framework
+08:57:25.346 [main] DEBUG io.netty.channel.MultithreadEventLoopGroup -- -Dio.netty.eventLoopThreads: 32
+08:57:25.349 [main] DEBUG io.netty.channel.nio.NioIoHandler -- -Dio.netty.noKeySetOptimization: false
+08:57:25.349 [main] DEBUG io.netty.channel.nio.NioIoHandler -- -Dio.netty.selectorAutoRebuildThreshold: 512
+08:57:25.356 [main] DEBUG io.netty.util.concurrent.GlobalEventExecutor -- -Dio.netty.globalEventExecutor.quietPeriodSeconds: 1
+08:57:25.360 [main] DEBUG io.netty.util.internal.InternalThreadLocalMap -- -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+08:57:25.360 [main] DEBUG io.netty.util.internal.InternalThreadLocalMap -- -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+08:57:25.371 [main] DEBUG io.netty.util.internal.PlatformDependent0 -- Java version: 25
+08:57:25.371 [main] DEBUG io.netty.util.internal.PlatformDependent0 -- -Dio.netty.noUnsafe: false
+08:57:25.371 [main] DEBUG io.netty.util.internal.PlatformDependent0 -- sun.misc.Unsafe: unavailable (io.netty.noUnsafe=true by default on Java 25+)
+08:57:25.378 [main] DEBUG io.netty.util.internal.PlatformDependent0 -- java.nio.DirectByteBuffer.<init>(long, {int,long}): unavailable
+08:57:25.380 [main] DEBUG io.netty.util.internal.PlatformDependent -- maxDirectMemory: 7344226304 bytes (maybe)
+08:57:25.380 [main] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.tmpdir: C:\Users\FD3A6~1.NKU\AppData\Local\Temp (java.io.tmpdir)
+08:57:25.380 [main] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.bitMode: 64 (sun.arch.data.model)
+08:57:25.380 [main] DEBUG io.netty.util.internal.PlatformDependent -- Platform: Windows
+08:57:25.381 [main] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.maxDirectMemory: 7344226304 bytes
+08:57:25.381 [main] DEBUG io.netty.util.internal.CleanerJava9 -- java.nio.ByteBuffer.cleaner(): unavailable
+java.lang.UnsupportedOperationException: sun.misc.Unsafe unavailable
+        at io.netty.util.internal.CleanerJava9.<clinit>(CleanerJava9.java:70)
+        at io.netty.util.internal.PlatformDependent.<clinit>(PlatformDependent.java:212)
+        at io.netty.channel.SingleThreadIoEventLoop.newTaskQueue0(SingleThreadIoEventLoop.java:340)
+        at io.netty.channel.SingleThreadIoEventLoop.newTaskQueue(SingleThreadIoEventLoop.java:335)
+        at io.netty.util.concurrent.SingleThreadEventExecutor.<init>(SingleThreadEventExecutor.java:226)
+        at io.netty.channel.SingleThreadEventLoop.<init>(SingleThreadEventLoop.java:83)
+        at io.netty.channel.SingleThreadEventLoop.<init>(SingleThreadEventLoop.java:57)
+        at io.netty.channel.SingleThreadIoEventLoop.<init>(SingleThreadIoEventLoop.java:111)
+        at io.netty.channel.MultiThreadIoEventLoopGroup.newChild(MultiThreadIoEventLoopGroup.java:214)
+        at io.netty.channel.MultiThreadIoEventLoopGroup.newChild(MultiThreadIoEventLoopGroup.java:200)
+        at io.netty.channel.MultiThreadIoEventLoopGroup.newChild(MultiThreadIoEventLoopGroup.java:37)
+        at io.netty.util.concurrent.MultithreadEventExecutorGroup.<init>(MultithreadEventExecutorGroup.java:88)
+        at io.netty.util.concurrent.MultithreadEventExecutorGroup.<init>(MultithreadEventExecutorGroup.java:64)
+        at io.netty.util.concurrent.MultithreadEventExecutorGroup.<init>(MultithreadEventExecutorGroup.java:53)
+        at io.netty.channel.MultithreadEventLoopGroup.<init>(MultithreadEventLoopGroup.java:59)
+        at io.netty.channel.MultiThreadIoEventLoopGroup.<init>(MultiThreadIoEventLoopGroup.java:106)
+        at io.micronaut.http.client.netty.ConnectionManager.createEventLoopGroup(ConnectionManager.java:308)
+        at io.micronaut.http.client.netty.ConnectionManager.<init>(ConnectionManager.java:268)
+        at io.micronaut.http.client.netty.NettyHttpClient.<init>(NettyHttpClient.java:289)
+        at io.micronaut.http.client.netty.NettyHttpClientBuilder.build(NettyHttpClientBuilder.java:281)
+        at io.micronaut.http.client.netty.DefaultHttpClientBuilder.build(DefaultHttpClientBuilder.java:243)
+        at io.micronaut.http.client.netty.NettyHttpClientFactory.createNettyClient(NettyHttpClientFactory.java:134)
+        at io.micronaut.http.client.netty.NettyHttpClientFactory.createNettyClient(NettyHttpClientFactory.java:123)
+        at io.micronaut.http.client.netty.NettyHttpClientFactory.createClient(NettyHttpClientFactory.java:60)
+        at io.micronaut.http.client.HttpClient.create(HttpClient.java:271)
+        at com.calian.aicore.clientagent.ClientAgentHandler.initializeLLMService(ClientAgentHandler.java:130)
+        at com.calian.aicore.clientagent.ClientAgentHandler.initializeHandler(ClientAgentHandler.java:56)
+        at com.calian.aicore.clientagent.ClientAgentHandler.<init>(ClientAgentHandler.java:51)
+        at com.calian.aicore.AiCoreService.initializeMicroservice(AiCoreService.java:104)
+        at com.calian.aicore.AiCoreServiceApplication.<init>(AiCoreServiceApplication.java:25)
+        at com.calian.aicore.$AiCoreServiceApplication$Definition.instantiate(Unknown Source)
+        at io.micronaut.context.DefaultBeanContext.resolveByBeanFactory(DefaultBeanContext.java:2383)
+        at io.micronaut.context.DefaultBeanContext.createRegistration(DefaultBeanContext.java:3398)
+        at io.micronaut.context.SingletonScope.getOrCreate(SingletonScope.java:80)
+        at io.micronaut.context.DefaultBeanContext.intializeEagerBean(DefaultBeanContext.java:3257)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBean(DefaultBeanContext.java:2860)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBean(DefaultBeanContext.java:2833)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBeans(DefaultBeanContext.java:2184)
+        at io.micronaut.context.DefaultBeanContext.initializeContext(DefaultBeanContext.java:2109)
+        at io.micronaut.context.DefaultBeanContext.configureAndStartContext(DefaultBeanContext.java:3641)
+        at io.micronaut.context.DefaultBeanContext.start(DefaultBeanContext.java:400)
+        at io.micronaut.context.DefaultApplicationContext.start(DefaultApplicationContext.java:300)
+        at io.micronaut.runtime.Micronaut.start(Micronaut.java:77)
+        at io.micronaut.runtime.Micronaut.run(Micronaut.java:354)
+        at io.micronaut.runtime.Micronaut.run(Micronaut.java:340)
+        at com.calian.aicore.AiCoreServiceApplication.main(AiCoreServiceApplication.java:33)
+08:57:25.382 [main] DEBUG io.netty.util.internal.CleanerJava24Linker -- java.nio.ByteBuffer.cleaner(): unavailable
+java.lang.UnsupportedOperationException: Native access (restricted methods) is not enabled for the io.netty.common module.
+        at io.netty.util.internal.CleanerJava24Linker.<clinit>(CleanerJava24Linker.java:78)
+        at io.netty.util.internal.PlatformDependent.<clinit>(PlatformDependent.java:214)
+        at io.netty.channel.SingleThreadIoEventLoop.newTaskQueue0(SingleThreadIoEventLoop.java:340)
+        at io.netty.channel.SingleThreadIoEventLoop.newTaskQueue(SingleThreadIoEventLoop.java:335)
+        at io.netty.util.concurrent.SingleThreadEventExecutor.<init>(SingleThreadEventExecutor.java:226)
+        at io.netty.channel.SingleThreadEventLoop.<init>(SingleThreadEventLoop.java:83)
+        at io.netty.channel.SingleThreadEventLoop.<init>(SingleThreadEventLoop.java:57)
+        at io.netty.channel.SingleThreadIoEventLoop.<init>(SingleThreadIoEventLoop.java:111)
+        at io.netty.channel.MultiThreadIoEventLoopGroup.newChild(MultiThreadIoEventLoopGroup.java:214)
+        at io.netty.channel.MultiThreadIoEventLoopGroup.newChild(MultiThreadIoEventLoopGroup.java:200)
+        at io.netty.channel.MultiThreadIoEventLoopGroup.newChild(MultiThreadIoEventLoopGroup.java:37)
+        at io.netty.util.concurrent.MultithreadEventExecutorGroup.<init>(MultithreadEventExecutorGroup.java:88)
+        at io.netty.util.concurrent.MultithreadEventExecutorGroup.<init>(MultithreadEventExecutorGroup.java:64)
+        at io.netty.util.concurrent.MultithreadEventExecutorGroup.<init>(MultithreadEventExecutorGroup.java:53)
+        at io.netty.channel.MultithreadEventLoopGroup.<init>(MultithreadEventLoopGroup.java:59)
+        at io.netty.channel.MultiThreadIoEventLoopGroup.<init>(MultiThreadIoEventLoopGroup.java:106)
+        at io.micronaut.http.client.netty.ConnectionManager.createEventLoopGroup(ConnectionManager.java:308)
+        at io.micronaut.http.client.netty.ConnectionManager.<init>(ConnectionManager.java:268)
+        at io.micronaut.http.client.netty.NettyHttpClient.<init>(NettyHttpClient.java:289)
+        at io.micronaut.http.client.netty.NettyHttpClientBuilder.build(NettyHttpClientBuilder.java:281)
+        at io.micronaut.http.client.netty.DefaultHttpClientBuilder.build(DefaultHttpClientBuilder.java:243)
+        at io.micronaut.http.client.netty.NettyHttpClientFactory.createNettyClient(NettyHttpClientFactory.java:134)
+        at io.micronaut.http.client.netty.NettyHttpClientFactory.createNettyClient(NettyHttpClientFactory.java:123)
+        at io.micronaut.http.client.netty.NettyHttpClientFactory.createClient(NettyHttpClientFactory.java:60)
+        at io.micronaut.http.client.HttpClient.create(HttpClient.java:271)
+        at com.calian.aicore.clientagent.ClientAgentHandler.initializeLLMService(ClientAgentHandler.java:130)
+        at com.calian.aicore.clientagent.ClientAgentHandler.initializeHandler(ClientAgentHandler.java:56)
+        at com.calian.aicore.clientagent.ClientAgentHandler.<init>(ClientAgentHandler.java:51)
+        at com.calian.aicore.AiCoreService.initializeMicroservice(AiCoreService.java:104)
+        at com.calian.aicore.AiCoreServiceApplication.<init>(AiCoreServiceApplication.java:25)
+        at com.calian.aicore.$AiCoreServiceApplication$Definition.instantiate(Unknown Source)
+        at io.micronaut.context.DefaultBeanContext.resolveByBeanFactory(DefaultBeanContext.java:2383)
+        at io.micronaut.context.DefaultBeanContext.createRegistration(DefaultBeanContext.java:3398)
+        at io.micronaut.context.SingletonScope.getOrCreate(SingletonScope.java:80)
+        at io.micronaut.context.DefaultBeanContext.intializeEagerBean(DefaultBeanContext.java:3257)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBean(DefaultBeanContext.java:2860)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBean(DefaultBeanContext.java:2833)
+        at io.micronaut.context.DefaultBeanContext.initializeEagerBeans(DefaultBeanContext.java:2184)
+        at io.micronaut.context.DefaultBeanContext.initializeContext(DefaultBeanContext.java:2109)
+        at io.micronaut.context.DefaultBeanContext.configureAndStartContext(DefaultBeanContext.java:3641)
+        at io.micronaut.context.DefaultBeanContext.start(DefaultBeanContext.java:400)
+        at io.micronaut.context.DefaultApplicationContext.start(DefaultApplicationContext.java:300)
+        at io.micronaut.runtime.Micronaut.start(Micronaut.java:77)
+        at io.micronaut.runtime.Micronaut.run(Micronaut.java:354)
+        at io.micronaut.runtime.Micronaut.run(Micronaut.java:340)
+        at com.calian.aicore.AiCoreServiceApplication.main(AiCoreServiceApplication.java:33)
+08:57:25.389 [main] DEBUG io.netty.util.internal.CleanerJava25 -- java.nio.ByteBuffer.cleaner(): available
+08:57:25.389 [main] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.noPreferDirect: false
+08:57:25.389 [main] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.ignoreExpensiveClean: false
+08:57:25.393 [main] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.jfr.enabled: true
+08:57:25.395 [main] DEBUG io.netty.util.internal.PlatformDependent -- java.lang.invoke.VarHandle: available
+08:57:25.395 [main] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.varHandle.enabled: true
+08:57:25.396 [main] DEBUG io.netty.util.internal.PlatformDependent -- org.jctools-core.MpscChunkedArrayQueue: unavailable
+08:57:25.460 [main] DEBUG io.netty.handler.ssl.OpenSsl -- netty-tcnative not in the classpath; OpenSslEngine will be unavailable.
+08:57:25.467 [main] DEBUG io.netty.handler.ssl.JdkSslContext -- Default protocols (JDK): [TLSv1.3, TLSv1.2]
+08:57:25.467 [main] DEBUG io.netty.handler.ssl.JdkSslContext -- Default cipher suites (JDK): [TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA, TLS_AES_128_GCM_SHA256, TLS_AES_256_GCM_SHA384]
+08:57:25.484 [main] INFO com.calian.aicore.AiCoreService -- TCP Server listening on 192.168.2.20:12001
+08:57:25.484 [Thread-10] INFO com.calian.aicore.AiCoreService -- Server listening ...
+08:57:25.484 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [com.calian.aicore.AiCoreServiceApplication@37b57b54] from definition [Definition: com.calian.aicore.AiCoreServiceApplication] with qualifier [null]
+08:57:25.484 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: Environment environment
+08:57:25.485 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.context.env.DefaultEnvironment @Primary io.micronaut.context.DefaultRuntimeBeanDefinition@bd4dc25
+08:57:25.485 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [io.micronaut.context.DefaultRuntimeBeanDefinition@bd4dc25] for type: environment
+08:57:25.486 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.context.env.DefaultEnvironment@1e802ef9] from definition [io.micronaut.context.DefaultRuntimeBeanDefinition@bd4dc25] with qualifier [@Primary]
+08:57:25.486 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: PropertiesLoggingLevelsConfiguration configuration
+08:57:25.486 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.logging.PropertiesLoggingLevelsConfigurer$PropertiesLoggingLevelsConfiguration null Definition: io.micronaut.logging.PropertiesLoggingLevelsConfigurer$PropertiesLoggingLevelsConfiguration
+08:57:25.488 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found concrete candidate [Definition: io.micronaut.logging.PropertiesLoggingLevelsConfigurer$PropertiesLoggingLevelsConfiguration] for type: configuration
+08:57:25.488 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.logging.PropertiesLoggingLevelsConfigurer$PropertiesLoggingLevelsConfiguration@20e3c449] from definition [Definition: io.micronaut.logging.PropertiesLoggingLevelsConfigurer$PropertiesLoggingLevelsConfiguration] with qualifier [null]
+08:57:25.488 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Resolving beans for type: io.micronaut.logging.LoggingSystem
+08:57:25.488 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Finding candidate beans for type: LoggingSystem E
+08:57:25.488 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.logging.impl.Log4jLoggingSystem] will not be loaded due to failing conditions:
+08:57:25.488 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [org.apache.logging.log4j.core.config.Configurator] is not present
+08:57:25.488 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.management.endpoint.loggers.impl.LogbackLoggingSystem] will not be loaded due to failing conditions:
+08:57:25.488 [main] DEBUG io.micronaut.context.condition.Condition -- * No bean of type [io.micronaut.management.endpoint.loggers.LoggersEndpoint] present within context
+08:57:25.488 [main] DEBUG io.micronaut.context.condition.Condition -- Bean [Definition: io.micronaut.management.endpoint.loggers.impl.Log4jLoggingSystem] will not be loaded due to failing conditions:
+08:57:25.488 [main] DEBUG io.micronaut.context.condition.Condition -- * Class [org.apache.logging.log4j.core.LoggerContext] is not present
+08:57:25.488 [main] DEBUG io.micronaut.context.DefaultBeanContext --   class io.micronaut.logging.impl.LogbackLoggingSystem null Definition: io.micronaut.logging.impl.LogbackLoggingSystem
+08:57:25.489 [main] DEBUG io.micronaut.context.lifecycle -- Created bean [io.micronaut.logging.impl.LogbackLoggingSystem@67fc2aad] from definition [Definition: io.micronaut.logging.impl.LogbackLoggingSystem] with qualifier [null]
+08:57:25.489 [main] DEBUG io.micronaut.context.DefaultBeanContext -- Found a registration BeanRegistration: io.micronaut.logging.impl.LogbackLoggingSystem@67fc2aad for candidate: Definition: io.micronaut.logging.impl.LogbackLoggingSystem with qualifier: null
+ERROR: Logback configuration file logback.xml not found
