@@ -1,0 +1,163 @@
+=== 1. SERVICE STATUS ===
+8091 : OFFLINE
+9801 : RUNNING
+
+
+ProcessId   : 30608
+CommandLine : "C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin\java.exe" -cp "target\classes;target\dependency\*"
+              com.calian.aicore.AiCoreServiceApplication
+
+
+
+10001 : OFFLINE
+8081 : OFFLINE
+5672 : RUNNING
+
+
+ProcessId   : 7004
+CommandLine :
+
+
+
+12000 : RUNNING
+
+
+ProcessId   : 8164
+CommandLine : "C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin\java.exe" -jar target\quarkus-app\quarkus-run.jar
+
+
+
+
+=== 2. EXPLAINIT PROJECT ===
+
+=== 3. EXPLAINIT ENDPOINTS ===
+
+http://localhost:8091/health
+Unable to connect to the remote server
+
+http://localhost:8091/q/health
+Unable to connect to the remote server
+
+http://localhost:8091/.well-known/agent-card.json
+Unable to connect to the remote server
+
+http://localhost:8091/.well-known/agent.json
+Unable to connect to the remote server
+
+=== 4. AI CORE REGISTRY ===
+{
+    "value":  [
+                  {
+                      "id":  "http://127.0.0.1:5020",
+                      "name":  "Social media Posts generation Agent",
+                      "url":  "http://127.0.0.1:5020",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15046/structurize",
+                      "name":  "structuredtext-agent",
+                      "url":  "http://127.0.0.1:15046/structurize",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:8091",
+                      "name":  "Explainit",
+                      "url":  "http://localhost:8091",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15048/translate",
+                      "name":  "translation-agent",
+                      "url":  "http://127.0.0.1:15048/translate",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://127.0.0.1:15044/transcribe",
+                      "name":  "SpeechAgent",
+                      "url":  "http://127.0.0.1:15044/transcribe",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:12000",
+                      "card":  {
+                                   "name":  "Location Agent",
+                                   "description":  "Returns the ascii name of the closest location to the given lat/long",
+                                   "version":  "1.0.0.Final",
+                                   "capabilities":  {
+                                                        "streaming":  true,
+                                                        "pushNotifications":  false,
+                                                        "extendedAgentCard":  false
+                                                    },
+                                   "defaultInputModes":  [
+                                                             "application/json"
+                                                         ],
+                                   "defaultOutputModes":  [
+                                                              "text"
+                                                          ],
+                                   "skills":  [
+                                                  {
+                                                      "id":  "nearest_location",
+                                                      "name":  "Get location",
+                                                      "description":  "Returns the ascii name of the closest location to the given lat/long in dec deg",
+                                                      "tags":  [
+                                                                   "location-lookup"
+                                                               ],
+                                                      "examples":  [
+                                                                       "{lat: 45.2212, lon: -76.1953}"
+                                                                   ]
+                                                  }
+                                              ],
+                                   "supportedInterfaces":  [
+                                                               {
+                                                                   "protocolBinding":  "JSONRPC",
+                                                                   "url":  "http://localhost:12000",
+                                                                   "protocolVersion":  "1.0"
+                                                               }
+                                                           ],
+                                   "preferredTransport":  "JSONRPC"
+                               },
+                      "status":  "online",
+                      "lastSeen":  "2026-12-01T20:12:03.090204300Z",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:10001",
+                      "name":  "MIDAS Agent",
+                      "url":  "http://localhost:10001",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  },
+                  {
+                      "id":  "http://localhost:11000",
+                      "name":  "Dice Agent",
+                      "url":  "http://localhost:11000",
+                      "status":  "offline",
+                      "agentMetrics":  {
+
+                                       }
+                  }
+              ],
+    "Count":  8
+}
+
+=== DIAGNOSTICS COMPLETE ===
+PS C:\dev - Copy\ai-core-agent-registration\locationagent>
