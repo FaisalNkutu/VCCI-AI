@@ -1,0 +1,58 @@
+
+=== 1. CLONE MIDAS ===
+Paste MIDAS GitLab HTTPS clone URL: https://gitlab.ci.simfront.com/simfront-projects/midas.git
+Cloning into 'C:\dev - Copy\midas-agent-orchestration'...
+remote: Enumerating objects: 11462, done.
+remote: Counting objects: 100% (1111/1111), done.
+remote: Compressing objects: 100% (170/170), done.
+remote: Total 11462 (delta 1028), reused 941 (delta 941), pack-reused 10351 (from 1)
+Receiving objects: 100% (11462/11462), 18.17 MiB | 4.43 MiB/s, done.
+Resolving deltas: 100% (7187/7187), done.
+
+=== 2. VERIFY BRANCH ===
+plan/midas#296-agent-orchestration
+b01b121 (HEAD -> plan/midas#296-agent-orchestration, origin/plan/midas#296-agent-orchestration) Merge latest master into MIDAS agent orchestration branch
+
+=== 3. BUILD AND STARTUP FILES ===
+
+installers/midas_install/pom.xml
+installers/midas_msm/pom.xml
+installers/pom.xml
+midas-frontend/README.md
+midas-frontend/pom.xml
+midas-launcher/pom.xml
+midas-microservice/pom.xml
+midas-microservice/src/main/resources/application.yml
+migration/README.md
+migration/reference/README.md
+migration/reference/python/explainit/analysis/composer.py
+pom.xml
+
+=== 4. MIDAS AGENT IMPLEMENTATION ===
+midas-microservice/src/main/java/com/simfront/midas/ai/A2aTaskClient.java:7:/** A2A 0.3 client. Works with DB Agent 302 and Explainit's SDK compatibility endpoint. */
+midas-microservice/src/main/java/com/simfront/midas/ai/MidasA2aCardFactory.java:18:            @Value("${midas-ai.a2a-public-url:`http://localhost:10001/midas/ai/a2a`}")
+midas-microservice/src/main/java/com/simfront/midas/ai/MidasA2aCardFactory.java:26:                                + "and Explainit.")
+midas-microservice/src/main/java/com/simfront/midas/ai/MidasAgentService.java:28:    public MidasAgentService(MidasMetricAccess metrics,ObjectMapper mapper,    @Value("${midas-ai.db-a2a-url:`http://localhost:8081`}") String dbUrl,    @Value("${midas-ai.db-api-key:}") String dbKey,    @Value("${explainit.url:`http://localhost:8091`}") String explainUrl,    @Value("${explainit.api-key:}") String explainKey) {
+midas-microservice/src/main/java/com/simfront/midas/ai/MidasAgentService.java:99:        return Map.of("status","ok","agent","midas-agent","provider","midas-agent","transport","http","agent_transport","a2a","dependencies_checked",false,"render_model","configured_by_explainit","supported_processors",List.of("Combat Power"),"task_persistence","in_memory");
+midas-microservice/src/main/java/com/simfront/midas/ai/MidasOrchestrator.java:7:/** Framework-independent coordinator. Never delegates MIDAS routing to Explainit. */
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:21:public class ExplainitClient {
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:22:    public static final String JOB_PREFIX = "explainit-";
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:28:    public ExplainitClient(@Value("${explainit.url:`http://localhost:8091`}") String url,
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:29:                           @Value("${explainit.api-key:}") String apiKey,
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:36:            throw new IllegalArgumentException("explainit.url must be an HTTP server URL, optionally ending in /a2a");
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:47:        // transport through Explainit's explicitly published compatibility card.
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:53:            throw new IllegalStateException("Explainit must support A2A 0.3.0 JSONRPC");
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:62:            throw new IllegalStateException("Explainit returned no A2A task ID");
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:69:            throw new IllegalArgumentException("Invalid Explainit job ID");
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:76:        result.put("provider", "explainit");
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:91:                throw new IllegalStateException("Explainit request interrupted", exception);
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:94:        throw new IllegalStateException("Explainit exceeded 600 seconds");
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:148:                result = new LinkedHashMap<>(Map.of("answer", "Explainit could not complete this request (" + state + ").",
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:152:            result.putIfAbsent("error", "explainit_" + state);
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:164:            throw new IllegalStateException("Explainit returned an invalid or failed A2A response");
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:179:                throw new IllegalStateException("Explainit HTTP " + response.statusCode());
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:184:            throw new IllegalStateException("Explainit request interrupted", exception);
+midas-microservice/src/main/java/com/simfront/midas/client/ExplainitClient.java:186:            throw new IllegalStateException("Cannot reach Explainit", exception);
+midas-microservice/src/main/java/com/simfront/midas/controller/MidasAiController.java:5:import com.simfront.midas.client.ExplainitClient;
+midas-microservice/src/main/java/com/simfront/midas/controller/MidasAiController.java:31:    private final ExplainitClient explainitClient;
+:
