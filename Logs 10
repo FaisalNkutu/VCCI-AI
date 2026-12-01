@@ -1,0 +1,206 @@
+=== 1. EXPLAINIT REGISTRY ===
+
+> [
+    {
+        "id":  "http://127.0.0.1:5020",
+        "name":  "Social media Posts generation Agent",
+        "url":  "http://127.0.0.1:5020",
+        "status":  "offline",
+        "agentMetrics":  {
+
+                         }
+    },
+    {
+        "id":  "http://127.0.0.1:15046/structurize",
+        "name":  "structuredtext-agent",
+        "url":  "http://127.0.0.1:15046/structurize",
+        "status":  "offline",
+        "agentMetrics":  {
+
+                         }
+    },
+    {
+        "id":  "http://localhost:8091",
+        "card":  {
+                     "name":  "Explainit",
+                     "description":  "Explains supplied evidence using caller-provided domain context. Does not route questions or retrieve data.",
+                     "version":  "0.2.0",
+                     "capabilities":  {
+                                          "streaming":  false,
+                                          "pushNotifications":  false,
+                                          "extendedAgentCard":  false
+                                      },
+                     "defaultInputModes":  [
+                                               "application/json"
+                                           ],
+                     "defaultOutputModes":  [
+                                                "text/plain",
+                                                "application/json"
+                                            ],
+                     "skills":  [
+                                    {
+                                        "id":  "explain-evidence",
+                                        "name":  "Explain supplied evidence",
+                                        "description":  "Accept question, evidence datasets, domain context, verified facts and limitations; return a
+grounded explanation.",
+                                        "tags":  [
+                                                     "explanation",
+                                                     "evidence",
+                                                     "analysis"
+                                                 ]
+                                    }
+                                ],
+                     "supportedInterfaces":  [
+                                                 {
+                                                     "protocolBinding":  "JSONRPC",
+                                                     "url":  "http://localhost:8091/a2a",
+                                                     "protocolVersion":  "1.0"
+                                                 }
+                                             ],
+                     "preferredTransport":  "JSONRPC"
+                 },
+        "status":  "online",
+        "lastSeen":  "2026-12-01T23:47:02.549639Z",
+        "agentMetrics":  {
+
+                         }
+    },
+    {
+        "id":  "http://127.0.0.1:15048/translate",
+        "name":  "translation-agent",
+        "url":  "http://127.0.0.1:15048/translate",
+        "status":  "offline",
+        "agentMetrics":  {
+
+                         }
+    },
+    {
+        "id":  "http://127.0.0.1:15044/transcribe",
+        "name":  "SpeechAgent",
+        "url":  "http://127.0.0.1:15044/transcribe",
+        "status":  "offline",
+        "agentMetrics":  {
+
+                         }
+    },
+    {
+        "id":  "http://localhost:12000",
+        "card":  {
+                     "name":  "Location Agent",
+                     "description":  "Returns the ascii name of the closest location to the given lat/long",
+                     "version":  "1.0.0.Final",
+                     "capabilities":  {
+                                          "streaming":  true,
+                                          "pushNotifications":  false,
+                                          "extendedAgentCard":  false
+                                      },
+                     "defaultInputModes":  [
+                                               "application/json"
+                                           ],
+                     "defaultOutputModes":  [
+                                                "text"
+                                            ],
+                     "skills":  [
+                                    {
+                                        "id":  "nearest_location",
+                                        "name":  "Get location",
+                                        "description":  "Returns the ascii name of the closest location to the given lat/long in dec deg",
+                                        "tags":  [
+                                                     "location-lookup"
+                                                 ],
+                                        "examples":  [
+                                                         "{lat: 45.2212, lon: -76.1953}"
+                                                     ]
+                                    }
+                                ],
+                     "supportedInterfaces":  [
+                                                 {
+                                                     "protocolBinding":  "JSONRPC",
+                                                     "url":  "http://localhost:12000",
+                                                     "protocolVersion":  "1.0"
+                                                 }
+                                             ],
+                     "preferredTransport":  "JSONRPC"
+                 },
+        "status":  "online",
+        "lastSeen":  "2026-12-01T23:47:02.517913600Z",
+        "agentMetrics":  {
+
+                         }
+    },
+    {
+        "id":  "http://localhost:10001",
+        "name":  "MIDAS Agent",
+        "url":  "http://localhost:10001",
+        "status":  "offline",
+        "agentMetrics":  {
+
+                         }
+    },
+    {
+        "id":  "http://localhost:11000",
+        "name":  "Dice Agent",
+        "url":  "http://localhost:11000",
+        "status":  "offline",
+        "agentMetrics":  {
+
+                         }
+    }
+]
+
+=== 2. LOCATE ENDPOINT RESOLUTION CODE ===
+
+=== 3. RUNNING PYTHON SERVICES ===
+
+
+
+
+ProcessId   : 31756
+CommandLine : "C:\dev - Copy\explainit-agent\.venv\Scripts\python.exe" -m uvicorn explainit.api:create_app --factory --host 127.0.0.1 --port 8091
+              --workers 1
+
+ProcessId   : 31900
+CommandLine : "C:\Users\f.nkutu\AppData\Local\Programs\Python\Python312\python.exe" -m uvicorn explainit.api:create_app --factory --host 127.0.0.1 --port
+              8091 --workers 1
+
+
+
+
+=== 4. VERIFY EXPLAINIT ===
+{
+    "name":  "Explainit",
+    "description":  "Explains supplied evidence using caller-provided domain context. Does not route questions or retrieve data.",
+    "supportedInterfaces":  [
+                                {
+                                    "url":  "http://localhost:8091/a2a",
+                                    "protocolBinding":  "JSONRPC",
+                                    "protocolVersion":  "1.0"
+                                }
+                            ],
+    "version":  "0.2.0",
+    "capabilities":  {
+                         "streaming":  false
+                     },
+    "defaultInputModes":  [
+                              "application/json"
+                          ],
+    "defaultOutputModes":  [
+                               "text/plain",
+                               "application/json"
+                           ],
+    "skills":  [
+                   {
+                       "id":  "explain-evidence",
+                       "name":  "Explain supplied evidence",
+                       "description":  "Accept question, evidence datasets, domain context, verified facts and limitations; return a grounded explanation.",
+                       "tags":  [
+                                    "explanation",
+                                    "evidence",
+                                    "analysis"
+                                ]
+                   }
+               ]
+}
+
+=== COMPLETE ===
+PS C:\dev - Copy\midas-agent-orchestration\midas-microservice>
