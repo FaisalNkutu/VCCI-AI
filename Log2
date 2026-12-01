@@ -1,0 +1,1270 @@
+
+C:\dev - Copy\ai-core-agent-registration\aicore>cd /d "C:\dev - Copy\common\lib" && call mvn -nsu clean install -pl common-lib-licence -am -DskipTests && cd /d "C:\dev - Copy\ai-core-agent-registration" && call mvn -nsu clean install -DskipTests && cd /d "C:\dev - Copy\ai-core-agent-registration\aicore" && powershell -NoProfile -Command "$ErrorActionPreference='Stop'; $p='target\classes\logback.xml'; if(!(Test-Path $p)){Set-Content -Path $p -Encoding UTF8 -Value ('<configuration><appender name=''STDOUT'' class=''ch.qos.logback.core.ConsoleAppender''><encoder><pattern>'+[char]37+'d '+[char]37+'level '+[char]37+'logger - '+[char]37+'msg'+[char]37+'n</pattern></encoder></appender><root level=''INFO''><appender-ref ref=''STDOUT''/></root></configuration>')}" && java -cp "target\classes;target\dependency\*" com.calian.aicore.AiCoreServiceApplication
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] common-libs                                                        [pom]
+[INFO] common-lib-log                                                     [jar]
+[INFO] common-lib-util                                                    [jar]
+[INFO] common-lib-serialization                                           [jar]
+[INFO] common-lib-system                                                  [jar]
+[INFO] common-lib-networking                                              [jar]
+[INFO] common-lib-licence                                                 [jar]
+[INFO]
+[INFO] -----------------< com.calian.common.lib:common-libs >------------------
+[INFO] Building common-libs 5.2.0-SNAPSHOT                                [1/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ common-libs ---
+[INFO] Deleting C:\dev - Copy\common\lib\target
+[INFO] Deleting C:\dev - Copy\common\lib (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ common-libs ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ common-libs ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.RequireJavaVendor passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ common-libs ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.RequireJavaVendor passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ common-libs ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ common-libs ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ common-libs ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ common-libs ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+==== Test Message from superpom 5.2.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ common-libs ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+Updated C:\dev - Copy\common\lib\target\passport.properties with buildnum=0
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ common-libs ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ common-libs ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ common-libs ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ common-libs ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ common-libs ---
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ common-libs ---
+[INFO] Installing C:\dev - Copy\common\lib\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-libs\5.2.0-SNAPSHOT\common-libs-5.2.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\common\lib\target\passport.properties to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-libs\5.2.0-SNAPSHOT\common-libs-5.2.0-SNAPSHOT.txt
+[INFO]
+[INFO] ----------------< com.calian.common.lib:common-lib-log >----------------
+[INFO] Building common-lib-log 5.2.0-SNAPSHOT                             [2/7]
+[INFO]   from common-lib-log\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ common-lib-log ---
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-log\target
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-log (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ common-lib-log ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ common-lib-log ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ common-lib-log ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ common-lib-log ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ common-lib-log ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ common-lib-log ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ common-lib-log ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+==== Test Message from superpom 5.2.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ common-lib-log ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ common-lib-log ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ common-lib-log ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ common-lib-log ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ common-lib-log ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ common-lib-log ---
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes\META-INF
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-log\src\main\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ common-lib-log ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ common-lib-log ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-log\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ common-lib-log ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ common-lib-log ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ common-lib-log ---
+[INFO] Building jar: C:\dev - Copy\common\lib\common-lib-log\target\common-lib-log-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ common-lib-log ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- assembly:3.7.1:single (make-assembly) @ common-lib-log ---
+[INFO] Reading assembly descriptor: src/assembly/assembly.xml
+[INFO] Building zip: C:\dev - Copy\common\lib\common-lib-log\target\common-lib-log-5.2.0-SNAPSHOT-datafiles.zip
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ common-lib-log ---
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-log\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-log\5.2.0-SNAPSHOT\common-lib-log-5.2.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-log\target\common-lib-log-5.2.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-log\5.2.0-SNAPSHOT\common-lib-log-5.2.0-SNAPSHOT.jar
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-log\target\common-lib-log-5.2.0-SNAPSHOT-datafiles.zip to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-log\5.2.0-SNAPSHOT\common-lib-log-5.2.0-SNAPSHOT-datafiles.zip
+[INFO]
+[INFO] ---------------< com.calian.common.lib:common-lib-util >----------------
+[INFO] Building common-lib-util 5.2.0-SNAPSHOT                            [3/7]
+[INFO]   from common-lib-util\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ common-lib-util ---
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-util\target
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-util (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ common-lib-util ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ common-lib-util ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ common-lib-util ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ common-lib-util ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ common-lib-util ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ common-lib-util ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ common-lib-util ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+==== Test Message from superpom 5.2.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ common-lib-util ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ common-lib-util ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ common-lib-util ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ common-lib-util ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ common-lib-util ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ common-lib-util ---
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes\META-INF
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-util\src\main\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ common-lib-util ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 62 source files with javac [debug release 21] to target\classes
+[INFO] /C:/dev - Copy/common/lib/common-lib-util/src/main/java/com/calian/common/lib/util/ScriptRunner.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev - Copy/common/lib/common-lib-util/src/main/java/com/calian/common/lib/util/ScriptRunner.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/dev - Copy/common/lib/common-lib-util/src/main/java/com/calian/common/lib/util/IntKeyHashtable.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/dev - Copy/common/lib/common-lib-util/src/main/java/com/calian/common/lib/util/IntKeyHashtable.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ common-lib-util ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-util\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ common-lib-util ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ common-lib-util ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ common-lib-util ---
+[INFO] Building jar: C:\dev - Copy\common\lib\common-lib-util\target\common-lib-util-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ common-lib-util ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ common-lib-util ---
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-util\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-util\5.2.0-SNAPSHOT\common-lib-util-5.2.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-util\target\common-lib-util-5.2.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-util\5.2.0-SNAPSHOT\common-lib-util-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] -----------< com.calian.common.lib:common-lib-serialization >-----------
+[INFO] Building common-lib-serialization 5.2.0-SNAPSHOT                   [4/7]
+[INFO]   from common-lib-serialization\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ common-lib-serialization ---
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-serialization\target
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-serialization (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ common-lib-serialization ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ common-lib-serialization ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ common-lib-serialization ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ common-lib-serialization ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ common-lib-serialization ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ common-lib-serialization ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ common-lib-serialization ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+==== Test Message from superpom 5.2.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ common-lib-serialization ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ common-lib-serialization ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ common-lib-serialization ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ common-lib-serialization ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ common-lib-serialization ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ common-lib-serialization ---
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes\META-INF
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-serialization\src\main\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ common-lib-serialization ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 21] to target\classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ common-lib-serialization ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-serialization\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ common-lib-serialization ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ common-lib-serialization ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ common-lib-serialization ---
+[INFO] Building jar: C:\dev - Copy\common\lib\common-lib-serialization\target\common-lib-serialization-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ common-lib-serialization ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ common-lib-serialization ---
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-serialization\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-serialization\5.2.0-SNAPSHOT\common-lib-serialization-5.2.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-serialization\target\common-lib-serialization-5.2.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-serialization\5.2.0-SNAPSHOT\common-lib-serialization-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] --------------< com.calian.common.lib:common-lib-system >---------------
+[INFO] Building common-lib-system 5.2.0-SNAPSHOT                          [5/7]
+[INFO]   from common-lib-system\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ common-lib-system ---
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-system\target
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-system (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ common-lib-system ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ common-lib-system ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ common-lib-system ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ common-lib-system ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ common-lib-system ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ common-lib-system ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ common-lib-system ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+==== Test Message from superpom 5.2.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ common-lib-system ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ common-lib-system ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ common-lib-system ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ common-lib-system ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ common-lib-system ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ common-lib-system ---
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes\META-INF
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-system\src\main\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ common-lib-system ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 21] to target\classes
+[INFO] /C:/dev - Copy/common/lib/common-lib-system/src/main/java/com/calian/common/lib/system/NetworkInterfaceUtil.java: C:\dev - Copy\common\lib\common-lib-system\src\main\java\com\calian\common\lib\system\NetworkInterfaceUtil.java uses unchecked or unsafe operations.
+[INFO] /C:/dev - Copy/common/lib/common-lib-system/src/main/java/com/calian/common/lib/system/NetworkInterfaceUtil.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ common-lib-system ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-system\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ common-lib-system ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ common-lib-system ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ common-lib-system ---
+[INFO] Building jar: C:\dev - Copy\common\lib\common-lib-system\target\common-lib-system-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ common-lib-system ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ common-lib-system ---
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-system\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-system\5.2.0-SNAPSHOT\common-lib-system-5.2.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-system\target\common-lib-system-5.2.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-system\5.2.0-SNAPSHOT\common-lib-system-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] ------------< com.calian.common.lib:common-lib-networking >-------------
+[INFO] Building common-lib-networking 5.2.0-SNAPSHOT                      [6/7]
+[INFO]   from common-lib-networking\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ common-lib-networking ---
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-networking\target
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-networking (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ common-lib-networking ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ common-lib-networking ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ common-lib-networking ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ common-lib-networking ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ common-lib-networking ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ common-lib-networking ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ common-lib-networking ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+==== Test Message from superpom 5.2.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ common-lib-networking ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ common-lib-networking ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ common-lib-networking ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ common-lib-networking ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ common-lib-networking ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ common-lib-networking ---
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes\META-INF
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-networking\src\main\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ common-lib-networking ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 57 source files with javac [debug release 21] to target\classes
+[INFO] /C:/dev - Copy/common/lib/common-lib-networking/src/main/java/com/calian/common/lib/networking/MulticastConnection.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev - Copy/common/lib/common-lib-networking/src/main/java/com/calian/common/lib/networking/MulticastConnection.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/dev - Copy/common/lib/common-lib-networking/src/main/java/com/calian/common/lib/networking/tcpclient/TcpClientReceiver.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/dev - Copy/common/lib/common-lib-networking/src/main/java/com/calian/common/lib/networking/tcpclient/TcpClientReceiver.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ common-lib-networking ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-networking\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ common-lib-networking ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 26 source files with javac [debug release 21] to target\test-classes
+[WARNING] /C:/dev - Copy/common/lib/common-lib-networking/src/test/java/com/calian/common/lib/networking/MulticastConnectionTest.java:[235,52] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to com.calian.common.lib.networking.IConnectionListener for a varargs call
+  cast to com.calian.common.lib.networking.IConnectionListener[] for a non-varargs call and to suppress this warning
+[WARNING] /C:/dev - Copy/common/lib/common-lib-networking/src/test/java/com/calian/common/lib/networking/MulticastConnectionTest.java:[273,55] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to com.calian.common.lib.networking.IConnectionListener for a varargs call
+  cast to com.calian.common.lib.networking.IConnectionListener[] for a non-varargs call and to suppress this warning
+[INFO] /C:/dev - Copy/common/lib/common-lib-networking/src/test/java/com/calian/common/lib/networking/MulticastConnectionTest.java: C:\dev - Copy\common\lib\common-lib-networking\src\test\java\com\calian\common\lib\networking\MulticastConnectionTest.java uses or overrides a deprecated API.
+[INFO] /C:/dev - Copy/common/lib/common-lib-networking/src/test/java/com/calian/common/lib/networking/MulticastConnectionTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/dev - Copy/common/lib/common-lib-networking/src/test/java/com/calian/common/lib/networking/NetworkInterfaceUtilTest.java: C:\dev - Copy\common\lib\common-lib-networking\src\test\java\com\calian\common\lib\networking\NetworkInterfaceUtilTest.java uses unchecked or unsafe operations.
+[INFO] /C:/dev - Copy/common/lib/common-lib-networking/src/test/java/com/calian/common/lib/networking/NetworkInterfaceUtilTest.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ common-lib-networking ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ common-lib-networking ---
+[INFO] Building jar: C:\dev - Copy\common\lib\common-lib-networking\target\common-lib-networking-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ common-lib-networking ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ common-lib-networking ---
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-networking\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-networking\5.2.0-SNAPSHOT\common-lib-networking-5.2.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-networking\target\common-lib-networking-5.2.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-networking\5.2.0-SNAPSHOT\common-lib-networking-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] --------------< com.calian.common.lib:common-lib-licence >--------------
+[INFO] Building common-lib-licence 5.2.0-SNAPSHOT                         [7/7]
+[INFO]   from common-lib-licence\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ common-lib-licence ---
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-licence\target
+[INFO] Deleting C:\dev - Copy\common\lib\common-lib-licence (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ common-lib-licence ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ common-lib-licence ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ common-lib-licence ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ common-lib-licence ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ common-lib-licence ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ common-lib-licence ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ common-lib-licence ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+==== Test Message from superpom 5.2.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ common-lib-licence ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ common-lib-licence ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.5 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ common-lib-licence ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ common-lib-licence ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ common-lib-licence ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ common-lib-licence ---
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes\META-INF
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-licence\src\main\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ common-lib-licence ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 21] to target\classes
+[INFO] /C:/dev - Copy/common/lib/common-lib-licence/src/main/java/com/calian/common/lib/lc/runtime/validation/Lifecycle.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev - Copy/common/lib/common-lib-licence/src/main/java/com/calian/common/lib/lc/runtime/validation/Lifecycle.java: Recompile with -Xlint:deprecation for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ common-lib-licence ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\common\lib\common-lib-licence\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ common-lib-licence ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ common-lib-licence ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ common-lib-licence ---
+[INFO] Building jar: C:\dev - Copy\common\lib\common-lib-licence\target\common-lib-licence-5.2.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ common-lib-licence ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ common-lib-licence ---
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-licence\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-licence\5.2.0-SNAPSHOT\common-lib-licence-5.2.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\common\lib\common-lib-licence\target\common-lib-licence-5.2.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\common\lib\common-lib-licence\5.2.0-SNAPSHOT\common-lib-licence-5.2.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for common-libs 5.2.0-SNAPSHOT:
+[INFO]
+[INFO] common-libs ........................................ SUCCESS [  9.844 s]
+[INFO] common-lib-log ..................................... SUCCESS [  2.271 s]
+[INFO] common-lib-util .................................... SUCCESS [  2.317 s]
+[INFO] common-lib-serialization ........................... SUCCESS [  0.878 s]
+[INFO] common-lib-system .................................. SUCCESS [  0.543 s]
+[INFO] common-lib-networking .............................. SUCCESS [  3.432 s]
+[INFO] common-lib-licence ................................. SUCCESS [  0.947 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.755 s
+[INFO] Finished at: 2026-12-01T09:46:37-05:00
+[INFO] ------------------------------------------------------------------------
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] AI Core Projects                                                   [pom]
+[INFO] AI Core Data Model                                                 [jar]
+[INFO] AI Core App                                                        [jar]
+[INFO] AI Base Agent                                                      [jar]
+[INFO] AI Core Test Client                                                [jar]
+[INFO] A2A Server                                                         [jar]
+[INFO] locationagent                                                      [jar]
+[INFO]
+[INFO] -------------------------< com.calian:aicore >--------------------------
+[INFO] Building AI Core Projects 1.0.0-SNAPSHOT                           [1/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ aicore ---
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\target
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ aicore ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ aicore ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.RequireJavaVendor passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ aicore ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.RequireJavaVendor passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ aicore ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ aicore ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ aicore ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ aicore ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+==== Test Message from superpom 1.0.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ aicore ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+Updated C:\dev - Copy\ai-core-agent-registration\target\passport.properties with buildnum=0
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ aicore ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ aicore ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ aicore ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ aicore ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ aicore ---
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ aicore ---
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\aicore\1.0.0-SNAPSHOT\aicore-1.0.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\target\passport.properties to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\aicore\1.0.0-SNAPSHOT\aicore-1.0.0-SNAPSHOT.txt
+[INFO]
+[INFO] -----------------------< com.calian:aicoredata >------------------------
+[INFO] Building AI Core Data Model 1.0.0-SNAPSHOT                         [2/7]
+[INFO]   from aicoredata\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ aicoredata ---
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\aicoredata\target
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\aicoredata (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ aicoredata ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ aicoredata ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ aicoredata ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ aicoredata ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ aicoredata ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ aicoredata ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ aicoredata ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+==== Test Message from superpom 1.0.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ aicoredata ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ aicoredata ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ aicoredata ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ aicoredata ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ aicoredata ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ aicoredata ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\ai-core-agent-registration\aicoredata\src\main\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ aicoredata ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug release 21] to target\classes
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ aicoredata ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\ai-core-agent-registration\aicoredata\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ aicoredata ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ aicoredata ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ aicoredata ---
+[INFO] Building jar: C:\dev - Copy\ai-core-agent-registration\aicoredata\target\aicoredata-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ aicoredata ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ aicoredata ---
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\aicoredata\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\aicoredata\1.0.0-SNAPSHOT\aicoredata-1.0.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\aicoredata\target\aicoredata-1.0.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\aicoredata\1.0.0-SNAPSHOT\aicoredata-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] ------------------------< com.calian:aicoreapp >------------------------
+[INFO] Building AI Core App 1.0.0-SNAPSHOT                                [3/7]
+[INFO]   from aicore\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ aicoreapp ---
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\aicore\target
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\aicore (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ aicoreapp ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ aicoreapp ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ aicoreapp ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ aicoreapp ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ aicoreapp ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ aicoreapp ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ aicoreapp ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+==== Test Message from superpom 1.0.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ aicoreapp ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ aicoreapp ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ aicoreapp ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ aicoreapp ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ aicoreapp ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ aicoreapp ---
+[INFO] Copying 7 resources from src\main\resources to target\classes
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ aicoreapp ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 23 source files with javac [debug release 25] to target\classes
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[INFO] Writing OpenAPI file to destination: file:///C:/dev%20-%20Copy/ai-core-agent-registration/aicore/target/classes/META-INF/swagger/service-1.0.0.yml
+[INFO] /C:/dev - Copy/ai-core-agent-registration/aicore/src/main/java/com/calian/aicore/ui/RegisteredAgent.java: Some input files use or override a deprecated API.
+[INFO] /C:/dev - Copy/ai-core-agent-registration/aicore/src/main/java/com/calian/aicore/ui/RegisteredAgent.java: Recompile with -Xlint:deprecation for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ aicoreapp ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\ai-core-agent-registration\aicore\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ aicoreapp ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ aicoreapp ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- dependency:3.8.1:copy-dependencies (copy-dependency-jars) @ aicoreapp ---
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ aicoreapp ---
+[INFO] Building jar: C:\dev - Copy\ai-core-agent-registration\aicore\target\aicoreapp-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ aicoreapp ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- antrun:3.1.0:run (unzip_datafiles) @ aicoreapp ---
+[INFO] Executing tasks
+[WARNING]      [echo] *** Copying config/data from dependencies! ***
+[INFO] Executed tasks
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ aicoreapp ---
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\aicore\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\aicoreapp\1.0.0-SNAPSHOT\aicoreapp-1.0.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\aicore\target\aicoreapp-1.0.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\aicoreapp\1.0.0-SNAPSHOT\aicoreapp-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] ------------------------< com.calian:baseagent >------------------------
+[INFO] Building AI Base Agent 1.0.0-SNAPSHOT                              [4/7]
+[INFO]   from baseagent\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ baseagent ---
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\baseagent\target
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\baseagent (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ baseagent ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ baseagent ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ baseagent ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ baseagent ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ baseagent ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ baseagent ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ baseagent ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+==== Test Message from superpom 1.0.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ baseagent ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ baseagent ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ baseagent ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ baseagent ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ baseagent ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ baseagent ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\ai-core-agent-registration\baseagent\src\main\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ baseagent ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [forked debug release 21] to target\classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ baseagent ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\ai-core-agent-registration\baseagent\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ baseagent ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ baseagent ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ baseagent ---
+[INFO] Building jar: C:\dev - Copy\ai-core-agent-registration\baseagent\target\baseagent-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ baseagent ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- quarkus:3.26.1:build (default) @ baseagent ---
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by io.netty.util.internal.PlatformDependent0$2 (file:/C:/Users/f.nkutu/.m2-netbeans/repository/io/netty/netty-common/4.1.124.Final/netty-common-4.1.124.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$2
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractBlockingStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for baseagent-1.0.0-SNAPSHOT@5bc91e62
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractBlockingStub was not found in Jandex index. Please ensure the class is part of the index.
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractFutureStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for baseagent-1.0.0-SNAPSHOT@5bc91e62
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractFutureStub was not found in Jandex index. Please ensure the class is part of the index.
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractAsyncStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for baseagent-1.0.0-SNAPSHOT@5bc91e62
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractAsyncStub was not found in Jandex index. Please ensure the class is part of the index.
+[INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 2330ms
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ baseagent ---
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\baseagent\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\baseagent\1.0.0-SNAPSHOT\baseagent-1.0.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\baseagent\target\baseagent-1.0.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\baseagent\1.0.0-SNAPSHOT\baseagent-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] -----------------------< com.calian:testclient >------------------------
+[INFO] Building AI Core Test Client 1.0.0-SNAPSHOT                        [5/7]
+[INFO]   from testclient\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ testclient ---
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\testclient\target
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\testclient (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ testclient ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ testclient ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ testclient ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ testclient ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ testclient ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ testclient ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ testclient ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+==== Test Message from superpom 1.0.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ testclient ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ testclient ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ testclient ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ testclient ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ testclient ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ testclient ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ testclient ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 25] to target\classes
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[INFO] Writing OpenAPI file to destination: file:///C:/dev%20-%20Copy/ai-core-agent-registration/testclient/target/classes/META-INF/swagger/service-1.0.0.yml
+[INFO] /C:/dev - Copy/ai-core-agent-registration/testclient/src/main/java/com/calian/ClientController.java: C:\dev - Copy\ai-core-agent-registration\testclient\src\main\java\com\calian\ClientController.java uses or overrides a deprecated API.
+[INFO] /C:/dev - Copy/ai-core-agent-registration/testclient/src/main/java/com/calian/ClientController.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/dev - Copy/ai-core-agent-registration/testclient/src/main/java/com/calian/RMQClientService.java: C:\dev - Copy\ai-core-agent-registration\testclient\src\main\java\com\calian\RMQClientService.java uses unchecked or unsafe operations.
+[INFO] /C:/dev - Copy/ai-core-agent-registration/testclient/src/main/java/com/calian/RMQClientService.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ testclient ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\ai-core-agent-registration\testclient\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ testclient ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ testclient ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ testclient ---
+[INFO] Building jar: C:\dev - Copy\ai-core-agent-registration\testclient\target\testclient-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ testclient ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ testclient ---
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\testclient\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\testclient\1.0.0-SNAPSHOT\testclient-1.0.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\testclient\target\testclient-1.0.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\testclient\1.0.0-SNAPSHOT\testclient-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --------------------< com.calian:test-agent-server >--------------------
+[INFO] Building A2A Server 1.0.0-SNAPSHOT                                 [6/7]
+[INFO]   from testagent\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ test-agent-server ---
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\testagent\target
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\testagent (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ test-agent-server ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ test-agent-server ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ test-agent-server ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ test-agent-server ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ test-agent-server ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ test-agent-server ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ test-agent-server ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+==== Test Message from superpom 1.0.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ test-agent-server ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ test-agent-server ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ test-agent-server ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ test-agent-server ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ test-agent-server ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ test-agent-server ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ test-agent-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [forked debug release 21] to target\classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ test-agent-server ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\ai-core-agent-registration\testagent\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ test-agent-server ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ test-agent-server ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ test-agent-server ---
+[INFO] Building jar: C:\dev - Copy\ai-core-agent-registration\testagent\target\test-agent-server-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ test-agent-server ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- quarkus:3.26.1:build (default) @ test-agent-server ---
+[WARNING] [io.quarkus.config] Unrecognized configuration key "quarkus.grpc.server.use-separate-server" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractBlockingStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for test-agent-server-1.0.0-SNAPSHOT@17f11e7e
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractBlockingStub was not found in Jandex index. Please ensure the class is part of the index.
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractFutureStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for test-agent-server-1.0.0-SNAPSHOT@17f11e7e
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractFutureStub was not found in Jandex index. Please ensure the class is part of the index.
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractAsyncStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for test-agent-server-1.0.0-SNAPSHOT@17f11e7e
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractAsyncStub was not found in Jandex index. Please ensure the class is part of the index.
+[INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 2228ms
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ test-agent-server ---
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\testagent\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\test-agent-server\1.0.0-SNAPSHOT\test-agent-server-1.0.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\testagent\target\test-agent-server-1.0.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\test-agent-server\1.0.0-SNAPSHOT\test-agent-server-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] ----------------------< com.calian:locationagent >----------------------
+[INFO] Building locationagent 1.0.0-SNAPSHOT                              [7/7]
+[INFO]   from locationagent\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.5.0:clean (default-clean) @ locationagent ---
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\locationagent\target
+[INFO] Deleting C:\dev - Copy\ai-core-agent-registration\locationagent (includes = [null], excludes = [])
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (get-the-git-infos) @ locationagent ---
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-build-standards) @ locationagent ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- enforcer:3.5.0:enforce (enforce-sf-package-standards) @ locationagent ---
+[INFO] Rule 0: org.codehaus.mojo.extraenforcer.dependencies.BanCircularDependencies passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.BanDuplicatePomDependencyVersions passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.BanDistributionManagement passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.RequireNoRepositories passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.BannedPlugins passed
+[INFO]
+[INFO] --- artifactory:3.7.1:publish (attach-properties) @ locationagent ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-git-commit-properties-to-file) @ locationagent ---
+[INFO]
+[INFO] --- git-commit-id:9.0.2:revision (write-all-git-properties-to-file) @ locationagent ---
+[INFO]
+[INFO] --- gplus:4.3.1:execute (groovy_test_script) @ locationagent ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+==== Test Message from superpom 1.0.0-SNAPSHOT ====
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport-buildnum) @ locationagent ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- gplus:4.3.1:execute (update-passport) @ locationagent ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 5.0.2 to perform execute.
+[INFO]
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ locationagent ---
+[INFO]
+[INFO] --- build-helper:3.6.1:timestamp-property (set-date-for-application-version) @ locationagent ---
+[INFO]
+[INFO] --- remote-resources:3.3.0:process (process-license-resource) @ locationagent ---
+[INFO] Preparing remote bundle com.simfront.ott.license:ott_v1:1.1-SNAPSHOT
+[INFO] Copying 1 resource from 1 bundle.
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ locationagent ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ locationagent ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [forked debug release 21] to target\classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ locationagent ---
+[INFO] skip non existing resourceDirectory C:\dev - Copy\ai-core-agent-registration\locationagent\src\test\resources
+[INFO] Copying 1 resource from target\maven-shared-archive-resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ locationagent ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ locationagent ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ locationagent ---
+[INFO] Building jar: C:\dev - Copy\ai-core-agent-registration\locationagent\target\locationagent-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- build-helper:3.6.1:attach-artifact (attach-passport-file) @ locationagent ---
+[INFO] Skip attaching artifacts in this project because it's not the Execution Root
+[INFO]
+[INFO] --- quarkus:3.26.1:build (default) @ locationagent ---
+[WARNING] [io.quarkus.config] Unrecognized configuration key "quarkus.grpc.server.use-separate-server" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractBlockingStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for locationagent-1.0.0-SNAPSHOT@52f69d6b
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractBlockingStub was not found in Jandex index. Please ensure the class is part of the index.
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractFutureStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for locationagent-1.0.0-SNAPSHOT@52f69d6b
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractFutureStub was not found in Jandex index. Please ensure the class is part of the index.
+[WARNING] [io.quarkus.arc.processor.BeanArchives] Failed to index io.grpc.stub.AbstractAsyncStub: Class does not exist in ClassLoader QuarkusClassLoader:Deployment Class Loader: PROD for locationagent-1.0.0-SNAPSHOT@52f69d6b
+[INFO] [io.quarkus.arc.processor.IndexClassLookupUtils] Class for name: io.grpc.stub.AbstractAsyncStub was not found in Jandex index. Please ensure the class is part of the index.
+[INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 2110ms
+[INFO]
+[INFO] --- install:3.1.4:install (default-install) @ locationagent ---
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\locationagent\pom.xml to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\locationagent\1.0.0-SNAPSHOT\locationagent-1.0.0-SNAPSHOT.pom
+[INFO] Installing C:\dev - Copy\ai-core-agent-registration\locationagent\target\locationagent-1.0.0-SNAPSHOT.jar to C:\Users\f.nkutu\.m2-netbeans\repository\com\calian\locationagent\1.0.0-SNAPSHOT\locationagent-1.0.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AI Core Projects 1.0.0-SNAPSHOT:
+[INFO]
+[INFO] AI Core Projects ................................... SUCCESS [  9.724 s]
+[INFO] AI Core Data Model ................................. SUCCESS [  3.373 s]
+[INFO] AI Core App ........................................ SUCCESS [  7.098 s]
+[INFO] AI Base Agent ...................................... SUCCESS [  9.084 s]
+[INFO] AI Core Test Client ................................ SUCCESS [  2.451 s]
+[INFO] A2A Server ......................................... SUCCESS [  6.401 s]
+[INFO] locationagent ...................................... SUCCESS [  6.395 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  44.900 s
+[INFO] Finished at: 2026-12-01T09:47:25-05:00
+[INFO] ------------------------------------------------------------------------
+ __  __ _                                  _
+|  \/  (_) ___ _ __ ___  _ __   __ _ _   _| |_
+| |\/| | |/ __| '__/ _ \| '_ \ / _` | | | | __|
+| |  | | | (__| | | (_) | | | | (_| | |_| | |_
+|_|  |_|_|\___|_|  \___/|_| |_|\__,_|\__,_|\__|
+2026-12-01 09:47:27,526 INFO com.calian.common.lib.rabbitmq.RabbitMQConfig - Reading config file :config\config.json  From directory C:\dev - Copy\ai-core-agent-registration\aicore
+2026-12-01 09:47:27,529 INFO com.calian.common.lib.rabbitmq.RabbitMQConfig - Rabbit Configuration read
+2026-12-01 09:47:27,742 INFO com.calian.common.lib.rabbitmq.RabbitMQConfig - Rabbit Configuration converted to object
+2026-12-01 09:47:27,743 INFO com.calian.basemicroservice.BaseMicroservice - Initializing Base Config...
+2026-12-01 09:47:27,744 INFO com.calian.basemicroservice.BaseMicroservice - Setting model versions...
+2026-12-01 09:47:27,745 INFO com.calian.basemicroservice.BaseMicroservice - Initializing TLS Configuration...
+2026-12-01 09:47:27,987 INFO com.calian.basemicroservice.BaseMicroservice - TLS Configuration initialized!
+2026-12-01 09:47:27,989 INFO com.calian.aicore.AiCoreService - AiCoreService is up and running
+2026-12-01 09:47:28,170 INFO com.calian.aicore.AiCoreJDBCFactory - JDBC database connection is successful!
+2026-12-01 09:47:28,177 INFO com.calian.aicore.AiCoreJDBCFactory - Successfully created JDBC Processor
+2026-12-01 09:47:28,206 INFO com.calian.basemicroservice.HeartbeatService - Heartbeat Service starting... [AICORE:::bfb9abd4-6e4d-444a-96e2-ba213bcf9775]
+2026-12-01 09:47:28,238 INFO com.calian.sds.lib.SDSDiscoveryBinding - mDNS discovery active on 127.0.0.1
+2026-12-01 09:47:28,308 INFO com.calian.common.lib.lc.runtime.validation.LifecycleMonitor - Performing initial licence check...
+2026-12-01 09:47:28,605 INFO com.calian.basemicroservice.BaseMicroservice - AICORE RabbitMQ Sender Up
+2026-12-01 09:47:28,605 INFO com.calian.basemicroservice.BaseMicroservice - AICORE RabbitMQ Receiver Up
+2026-12-01 09:47:28,605 INFO com.calian.basemicroservice.BaseMicroservice - AICORE RabbitMQ Connection Parameters ::: [exchange = AI_CORE_EXCHANGE]
+2026-12-01 09:47:28,628 INFO com.calian.basemicroservice.BaseMicroservice - Sending Context Request : AICORE_CTX
+2026-12-01 09:47:29,023 INFO com.calian.aicore.AiCoreService - TCP Server listening on 192.168.2.20:12001
+2026-12-01 09:47:29,023 INFO com.calian.aicore.AiCoreService - Server listening ...
+2026-12-01 09:47:29,312 INFO io.micronaut.runtime.Micronaut - Startup completed in 2192ms. Server Running: http://localhost:9801
+2026-12-01 09:47:39,027 INFO com.calian.aicore.ui.AgentBoard - Agent Dice Agent is offline
+2026-12-01 09:47:39,033 INFO com.calian.aicore.ui.AgentBoard - Agent SpeechAgent is offline
+2026-12-01 09:47:39,038 INFO com.calian.aicore.ui.AgentBoard - Agent Social media Posts generation Agent is offline
+2026-12-01 09:47:39,044 INFO com.calian.aicore.ui.AgentBoard - Agent translation-agent is offline
+2026-12-01 09:47:39,049 INFO com.calian.aicore.ui.AgentBoard - Agent structuredtext-agent is offline
+2026-12-01 09:47:39,054 INFO com.calian.aicore.ui.AgentBoard - Agent MIDAS Agent is offline
+2026-12-01 09:47:39,059 INFO com.calian.aicore.ui.AgentBoard - Agent Explainit is offline
