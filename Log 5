@@ -1,0 +1,377 @@
+PS C:\dev - Copy\ai-core-agent-registration\aicore> Write-Host "`n=== LOCATION RESOURCES ===" -ForegroundColor Cyan
+
+=== LOCATION RESOURCES ===
+PS C:\dev - Copy\ai-core-agent-registration\aicore>
+PS C:\dev - Copy\ai-core-agent-registration\aicore> Get-ChildItem "$root\src\main\resources" `
+>>     -Recurse -File -ErrorAction SilentlyContinue |
+>>     Select-Object FullName, Length |
+>>     Format-Table -AutoSize
+PS C:\dev - Copy\ai-core-agent-registration\aicore> & {
+>>     $agentDir = 'C:\dev - Copy\ai-core-agent-registration\locationagent'
+>>
+>>     Write-Host "`n=== VERIFY DIRECTORY ===" -ForegroundColor Cyan
+>>
+>>     if (!(Test-Path -LiteralPath $agentDir)) {
+>>         Write-Host "Directory not found: $agentDir" -ForegroundColor Red
+>>         return
+>>     }
+>>
+>>     Set-Location -LiteralPath $agentDir
+>>     Get-Location
+>>
+>>     Write-Host "`n=== JAVA SOURCE FILES ===" -ForegroundColor Cyan
+>>
+>>     $files = Get-ChildItem -Path .\src -Recurse -File -Filter "*.java"
+>>
+>>     $files | Select-Object FullName
+>>
+>>     Write-Host "`n=== AGENT IMPLEMENTATION ===" -ForegroundColor Cyan
+>>
+>>     $files |
+>>         Where-Object { $_.Name -notmatch 'CardProducer' } |
+>>         ForEach-Object {
+>>             Write-Host "`n=== $($_.Name) ===" -ForegroundColor Yellow
+>>             Get-Content -LiteralPath $_.FullName
+>>         }
+>>
+>>     Write-Host "`n=== RESOURCE FILES ===" -ForegroundColor Cyan
+>>
+>>     Get-ChildItem .\src\main\resources -Recurse -File `
+>>         -ErrorAction SilentlyContinue |
+>>         Select-Object FullName, Length |
+>>         Format-Table -AutoSize
+>> }
+
+=== VERIFY DIRECTORY ===
+
+
+=== JAVA SOURCE FILES ===
+
+=== AGENT IMPLEMENTATION ===
+
+=== DatabaseGenerator.java ===
+
+=== LocationAgent.java ===
+
+=== LocationAgentConstants.java ===
+
+=== LocationAgentExecutor.java ===
+
+=== LocationRecord.java ===
+
+=== LocationResolver.java ===
+
+=== RESOURCE FILES ===
+Path
+----
+C:\dev - Copy\ai-core-agent-registration\locationagent
+
+FullName : C:\dev - Copy\ai-core-agent-registration\locationagent\src\main\java\com\calian\locationagent\DatabaseGenerator.java
+
+
+FullName : C:\dev - Copy\ai-core-agent-registration\locationagent\src\main\java\com\calian\locationagent\LocationAgent.java
+
+
+FullName : C:\dev - Copy\ai-core-agent-registration\locationagent\src\main\java\com\calian\locationagent\LocationAgentCardProducer.java
+
+
+FullName : C:\dev - Copy\ai-core-agent-registration\locationagent\src\main\java\com\calian\locationagent\LocationAgentConstants.java
+
+
+FullName : C:\dev - Copy\ai-core-agent-registration\locationagent\src\main\java\com\calian\locationagent\LocationAgentExecutor.java
+
+
+FullName : C:\dev - Copy\ai-core-agent-registration\locationagent\src\main\java\com\calian\locationagent\LocationRecord.java
+
+
+FullName : C:\dev - Copy\ai-core-agent-registration\locationagent\src\main\java\com\calian\locationagent\LocationResolver.java
+
+/***
+ * This class was used to generate the locations.db one time
+ */
+
+
+package com.calian.locationagent;
+
+import java.io.BufferedReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.Statement;
+
+public class DatabaseGenerator {
+//
+//    private static final String TXT_RELATIVE_PATH = "ai-core/locationagent/src/main/resources/data/locationDataWorld.txt";
+//    private static final String DB_RELATIVE_PATH = "ai-core/locationagent/src/main/resources/data/locations.db";
+//
+//    public static void main(String[] args) {
+//        Path txtPath = Path.of(TXT_RELATIVE_PATH).toAbsolutePath();
+//        Path dbPath = Path.of(DB_RELATIVE_PATH).toAbsolutePath();
+//
+//        System.out.println("ðŸ“ Reading text from: " + txtPath);
+//        System.out.println("ðŸ“ Writing DB to:    " + dbPath);
+//
+//        try {
+//            // Ensure target directory exists before SQLite opens the file
+//            Files.createDirectories(dbPath.getParent());
+//
+//            String dbUrl = "jdbc:sqlite:" + dbPath.toString();
+//
+//            long start = System.currentTimeMillis();
+//            try (Connection conn = DriverManager.getConnection(dbUrl)) {
+//                conn.setAutoCommit(false);
+//
+//                try (Statement stmt = conn.createStatement()) {
+//                    stmt.execute("DROP TABLE IF EXISTS locations");
+//                    stmt.execute("""
+//                                CREATE TABLE locations (
+//                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+//                                    name TEXT NOT NULL,
+//                                    lat REAL NOT NULL,
+//                                    lon REAL NOT NULL
+//                                );
+//                            """);
+//                }
+//
+//                String insertSql = "INSERT INTO locations(name, lat, lon) VALUES(?, ?, ?)";
+//                try (PreparedStatement pstmt = conn.prepareStatement(insertSql);
+//                     BufferedReader reader = Files.newBufferedReader(txtPath, StandardCharsets.UTF_8)) {
+//
+//                    String line;
+//                    int count = 0;
+//
+//                    while ((line = reader.readLine()) != null) {
+//                        if (line.isBlank()) continue;
+//
+//                        String[] fields = line.split("\t", -1);
+//                        if (fields.length < 7 || !"P".equalsIgnoreCase(fields[6].trim())) continue;
+//
+//                        try {
+//                            String name = fields[2];
+//                            double lat = Double.parseDouble(fields[4]);
+//                            double lon = Double.parseDouble(fields[5]);
+//
+//                            pstmt.setString(1, name);
+//                            pstmt.setDouble(2, lat);
+//                            pstmt.setDouble(3, lon);
+//                            pstmt.addBatch();
+//
+//                            count++;
+//                            if (count % 50_000 == 0) {
+//                                pstmt.executeBatch();
+//                                System.out.printf("  Inserted %,d records...%n", count);
+//                            }
+//                        } catch (NumberFormatException ignored) {
+//                        }
+//                    }
+//
+//                    pstmt.executeBatch();
+//                    conn.commit();
+//
+//                    System.out.println("âš¡ Building spatial index on (lat, lon)...");
+//                    try (Statement stmt = conn.createStatement()) {
+//                        stmt.execute("CREATE INDEX idx_spatial ON locations(lat, lon);");
+//                    }
+//                    conn.commit();
+//
+//                    long duration = System.currentTimeMillis() - start;
+//                    System.out.printf("âœ… Done! Created '%s' with %,d records in %.2f seconds.%n",
+//                            dbPath.getFileName(), count, duration / 1000.0);
+//                }
+//            }
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//    }
+}
+package com.calian.locationagent;
+
+import com.calian.baseagent.BaseAgent;
+import com.calian.common.lib.log.Log;
+import com.fasterxml.jackson.core.json.JsonReadFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.quarkus.runtime.Startup;
+import jakarta.enterprise.context.ApplicationScoped;
+import org.slf4j.Logger;
+
+@Startup
+@ApplicationScoped
+public class LocationAgent extends BaseAgent {
+
+    public static Logger jL = Log.getLogger(LocationAgent.class);
+    ObjectMapper jObjectMapper = JsonMapper.builder()
+            .enable(JsonReadFeature.ALLOW_LEADING_ZEROS_FOR_NUMBERS)
+            .build();
+    ;
+
+    LocationResolver jLocationResolver = new LocationResolver();
+
+    public LocationAgent() {
+
+    }
+
+    @Override
+    public String processMessage(String jsonString) {
+        try {
+            // Map JSON string directly to LocationRecord object
+            LocationRecord requestLoc = jObjectMapper.readValue(jsonString, LocationRecord.class);
+
+            // Pass to LocationResolver
+            return jLocationResolver.findNearest(requestLoc.lat(), requestLoc.lon());
+
+        } catch (Exception e) {
+            jL.error("Failed to deserialize payload: {}", e.getMessage());
+            return e.getMessage();
+        }
+    }
+}
+package com.calian.locationagent;
+
+public class LocationAgentConstants {
+
+    public static final String DB_RELATIVE_PATH = "src/main/resources/data/locations.db";
+    public static final String DB_URL = "jdbc:sqlite:";
+    public static final String UNKNOWN = "Unknown";
+    public static final String NAME = "name";
+    public static final String LAT = "lat";
+    public static final String LON = "lon";
+}
+package com.calian.locationagent;
+
+import com.calian.baseagent.BaseAgentExecutor;
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
+public class LocationAgentExecutor extends BaseAgentExecutor {
+
+
+    public LocationAgentExecutor() {
+        super(new LocationAgent());
+    }
+
+
+}
+package com.calian.locationagent;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record LocationRecord(String name, double lat, double lon) {
+    // Compact constructor for validation
+    public LocationRecord {
+        if (lat < -90 || lat > 90) {
+            throw new IllegalArgumentException("Invalid latitude");
+        }
+        if (lon < -180 || lon > 180) {
+            throw new IllegalArgumentException("Invalid longitude");
+        }
+    }
+}
+package com.calian.locationagent;
+
+import com.calian.common.lib.log.Log;
+import jakarta.enterprise.context.ApplicationScoped;
+import org.slf4j.Logger;
+
+import java.nio.file.Path;
+import java.sql.*;
+
+
+@ApplicationScoped
+public class LocationResolver {
+
+    public static Logger jL = Log.getLogger(LocationResolver.class);
+
+    private final String jDB_URL;
+
+    public LocationResolver() {
+        // Resolve absolute path to avoid SQLITE_CANTOPEN across different working directories
+        Path dbPath = Path.of(LocationAgentConstants.DB_RELATIVE_PATH).toAbsolutePath();
+        jDB_URL = LocationAgentConstants.DB_URL + dbPath;
+    }
+
+    public String findNearest(double targetLat, double targetLon) {
+        // Search inside a ~55km bounding box first (0.5 degree delta)
+        double DELTA_MIN = 0.5;
+        String result = searchInBoundingBox(targetLat, targetLon, DELTA_MIN);
+
+        // Fallback to a wider ~550km bounding box for sparse/remote regions
+        if (LocationAgentConstants.UNKNOWN.equals(result)) {
+            double DELTA_MAX = 5.0;
+            result = searchInBoundingBox(targetLat, targetLon, DELTA_MAX);
+        }
+
+        return result;
+    }
+
+    private String searchInBoundingBox(double targetLat, double targetLon, double deltaLat) {
+        double deltaLon = deltaLat / Math.max(Math.cos(Math.toRadians(targetLat)), 0.01);
+
+        double minLat = targetLat - deltaLat;
+        double maxLat = targetLat + deltaLat;
+        double minLon = targetLon - deltaLon;
+        double maxLon = targetLon + deltaLon;
+
+        String sql = """
+                    SELECT name, lat, lon
+                    FROM locations
+                    WHERE lat BETWEEN ? AND ?
+                      AND lon BETWEEN ? AND ?
+                """;
+
+        LocationRecord closest = null;
+        double minDistanceKm = Double.MAX_VALUE;
+
+        try (Connection conn = DriverManager.getConnection(jDB_URL);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setDouble(1, minLat);
+            pstmt.setDouble(2, maxLat);
+            pstmt.setDouble(3, minLon);
+            pstmt.setDouble(4, maxLon);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    String name = rs.getString(LocationAgentConstants.NAME);
+                    double lat = rs.getDouble(LocationAgentConstants.LAT);
+                    double lon = rs.getDouble(LocationAgentConstants.LON);
+
+                    double dist = haversineDistance(targetLat, targetLon, lat, lon);
+                    if (dist < minDistanceKm) {
+                        minDistanceKm = dist;
+                        closest = new LocationRecord(name, lat, lon);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            jL.error("Database query error: {}", e.getMessage());
+        }
+
+        return closest != null ? closest.name() : LocationAgentConstants.UNKNOWN;
+    }
+
+    private static double haversineDistance(double lat1, double lon1, double lat2, double lon2) {
+        final double EARTH_RADIUS_KM = 6371.0;
+
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLon = Math.toRadians(lon2 - lon1);
+
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+        return EARTH_RADIUS_KM * c;
+    }
+}
+
+
+
+FullName                                                                                         Length
+--------                                                                                         ------
+C:\dev - Copy\ai-core-agent-registration\locationagent\src\main\resources\application.properties    109
