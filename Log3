@@ -1,0 +1,75 @@
+SLF4J(W): Class path contains multiple SLF4J providers.
+SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServiceProvider@791f145a]
+SLF4J(W): Found provider [org.slf4j.impl.JBossSlf4jServiceProvider@38cee291]
+SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@791f145a]
+10:34:57.333 [main] INFO org.a2aproject.sdk.server.events.MainEventBusProcessor -- MainEventBusProcessor started
+10:34:57.333 [MainEventBusProcessor] INFO org.a2aproject.sdk.server.events.MainEventBusProcessor -- MainEventBusProcessor processing loop started
+10:34:57.336 [main] INFO org.a2aproject.sdk.server.events.MainEventBusProcessorInitializer -- MainEventBusProcessor initialized and started
+10:34:57.336 [MainEventBusProcessor] DEBUG org.a2aproject.sdk.server.events.MainEventBusProcessor -- MainEventBusProcessor: Waiting for event from MainEventBus...
+10:34:57.336 [MainEventBusProcessor] DEBUG org.a2aproject.sdk.server.events.MainEventBus -- MainEventBus: Waiting to take event (current queue size: 0)...
+10:34:57.376 [main] DEBUG io.netty.util.internal.logging.InternalLoggerFactory -- Using SLF4J as the default logging framework
+10:34:57.439 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- Java version: 25
+10:34:57.439 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- -Dio.netty.noUnsafe: false
+10:34:57.442 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- sun.misc.Unsafe.theUnsafe: available
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by io.netty.util.internal.PlatformDependent0$2 (file:/C:%5Cdev%20-%20Copy%5Cai-core-agent-registration%5Clocationagent%5Ctarget%5Cquarkus-app%5Clib%5Cmain%5Cio.netty.netty-common-4.1.124.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$2
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+10:34:57.446 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- sun.misc.Unsafe base methods: all available
+10:34:57.446 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- sun.misc.Unsafe.storeFence: available
+10:34:57.446 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- java.nio.Buffer.address: available
+10:34:57.447 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- direct buffer constructor: unavailable: Reflective setAccessible(true) disabled
+10:34:57.447 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- java.nio.Bits.unaligned: available, true
+10:34:57.448 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable: class io.netty.util.internal.PlatformDependent0$7 cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to unnamed module @5070197e
+10:34:57.448 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent0 -- java.nio.DirectByteBuffer.<init>(long, {int,long}): unavailable
+10:34:57.448 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent -- sun.misc.Unsafe: available
+10:34:57.449 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.tmpdir: C:\Users\FD3A6~1.NKU\AppData\Local\Temp (java.io.tmpdir)
+10:34:57.449 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.bitMode: 64 (sun.arch.data.model)
+10:34:57.449 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent -- Platform: Windows
+10:34:57.450 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.maxDirectMemory: -1 bytes
+10:34:57.450 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.uninitializedArrayAllocationThreshold: -1
+10:34:57.460 [Thread-1] DEBUG io.netty.util.internal.CleanerJava9 -- java.nio.ByteBuffer.cleaner(): available
+10:34:57.460 [Thread-1] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.noPreferDirect: false
+10:34:57.463 [Thread-1] DEBUG io.netty.channel.DefaultChannelId -- -Dio.netty.processId: 8164 (auto-detected)
+10:34:57.464 [Thread-1] DEBUG io.netty.channel.DefaultChannelId -- -Dio.netty.machineId: ac:dd:bc:87:4f:b1:1c:56 (user-set)
+10:34:57.519 [main] DEBUG io.netty.util.ResourceLeakDetector -- -Dio.netty.leakDetection.level: simple
+10:34:57.519 [main] DEBUG io.netty.util.ResourceLeakDetector -- -Dio.netty.leakDetection.targetRecords: 4
+10:34:57.535 [main] DEBUG io.netty.channel.MultithreadEventLoopGroup -- -Dio.netty.eventLoopThreads: 32
+10:34:57.539 [main] DEBUG io.netty.util.concurrent.GlobalEventExecutor -- -Dio.netty.globalEventExecutor.quietPeriodSeconds: 1
+10:34:57.541 [main] DEBUG io.netty.util.internal.InternalThreadLocalMap -- -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+10:34:57.542 [main] DEBUG io.netty.util.internal.InternalThreadLocalMap -- -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+10:34:57.545 [main] DEBUG io.netty.channel.nio.NioEventLoop -- -Dio.netty.noKeySetOptimization: false
+10:34:57.545 [main] DEBUG io.netty.channel.nio.NioEventLoop -- -Dio.netty.selectorAutoRebuildThreshold: 512
+10:34:57.548 [main] DEBUG io.netty.util.internal.PlatformDependent -- org.jctools-core.MpscChunkedArrayQueue: available
+__  ____  __  _____   ___  __ ____  ______
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/
+2026-12-01 10:34:57,426 WARN  [io.qua.config] (main) Unrecognized configuration key "quarkus.grpc.server.use-separate-server" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+10:34:57.708 [main] INFO org.a2aproject.sdk.server.common.quarkus.AsyncManagedExecutorProducer -- Initializing ManagedExecutor for async operations with CDI context propagation
+10:34:57.708 [main] DEBUG org.a2aproject.sdk.server.common.quarkus.AsyncManagedExecutorProducer -- Using ManagedExecutor for async operations with CDI context propagation
+10:34:57.866 [vert.x-eventloop-thread-4] DEBUG io.netty.util.NetUtil -- -Djava.net.preferIPv4Stack: false
+10:34:57.866 [vert.x-eventloop-thread-4] DEBUG io.netty.util.NetUtil -- -Djava.net.preferIPv6Addresses: false
+10:34:57.872 [vert.x-eventloop-thread-4] DEBUG io.netty.util.NetUtilInitializations -- Loopback interface: loopback_0 (Software Loopback Interface 1, 0:0:0:0:0:0:0:1)
+10:34:57.873 [vert.x-eventloop-thread-4] DEBUG io.netty.util.NetUtil -- Failed to get SOMAXCONN from sysctl and file \proc\sys\net\core\somaxconn. Default: 200
+10:34:57.889 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.numHeapArenas: 32
+10:34:57.889 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.numDirectArenas: 32
+10:34:57.889 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.pageSize: 8192
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.maxOrder: 3
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.chunkSize: 65536
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.smallCacheSize: 256
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.normalCacheSize: 64
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.cacheTrimInterval: 8192
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.useCacheForAllThreads: false
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+10:34:57.890 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.disableCacheFinalizersForFastThreadLocalThreads: true
+10:34:57.918 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.ByteBufUtil -- -Dio.netty.allocator.type: pooled
+10:34:57.918 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.ByteBufUtil -- -Dio.netty.threadLocalDirectBufferSize: 0
+10:34:57.918 [vert.x-eventloop-thread-4] DEBUG io.netty.buffer.ByteBufUtil -- -Dio.netty.maxThreadLocalCharBufferSize: 16384
+10:34:57.919 [vert.x-eventloop-thread-4] DEBUG io.netty.bootstrap.ChannelInitializerExtensions -- -Dio.netty.bootstrap.extensions: null
+2026-12-01 10:34:57,940 INFO  [io.quarkus] (main) locationagent 1.0.0-SNAPSHOT on JVM (powered by Quarkus 3.26.1) started in 0.973s. Listening on: http://0.0.0.0:12000
+2026-12-01 10:34:57,940 INFO  [io.quarkus] (main) Profile prod activated.
+2026-12-01 10:34:57,940 INFO  [io.quarkus] (main) Installed features: [cdi, rest, rest-jackson, smallrye-context-propagation, vertx]
