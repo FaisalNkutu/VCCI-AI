@@ -1,0 +1,240 @@
+PS C:\Users\f.nkutu> & {
+>>     Set-Location -LiteralPath 'C:\dev - Copy\explainit-agent'
+>>
+>>     $py = '.\.venv\Scripts\python.exe'
+>>
+>>     Write-Host "`n=== 1. EXPLAINIT AGENT CARD ===" -ForegroundColor Cyan
+>>
+>>     Invoke-RestMethod `
+>>         'http://localhost:8091/.well-known/agent-card.json' |
+>>         ConvertTo-Json -Depth 30
+>>
+>>     Write-Host "`n=== 2. AI CORE REGISTRATION ===" -ForegroundColor Cyan
+>>
+>>     $registry = Invoke-RestMethod 'http://localhost:9801/api/agents'
+>>
+>>     $registry.value |
+>>         Where-Object {
+>>             $_.id -match '8091'
+>>         } |
+>>         ConvertTo-Json -Depth 30
+>>
+>>     Write-Host "`n=== 3. OLLAMA MODEL STATUS ===" -ForegroundColor Cyan
+>>
+>>     ollama list
+>>
+>>     Write-Host "`n=== 4. SAMPLE EVIDENCE ===" -ForegroundColor Cyan
+>>
+>>     Get-Content '.\tests\evidence_example.json'
+>>
+>>     Write-Host "`n=== 5. GENERATE EXPLANATION ===" -ForegroundColor Cyan
+>>
+>>     $output = Join-Path $env:TEMP (
+>>         'explainit-result-' + [guid]::NewGuid() + '.json'
+>>     )
+>>
+>>     & $py scripts/explain.py `
+>>         --input tests/evidence_example.json `
+>>         --output $output
+>>
+>>     if ($LASTEXITCODE -eq 0 -and (Test-Path $output)) {
+>>         Write-Host "`n=== EXPLANATION RESULT ===" -ForegroundColor Green
+>>         Get-Content $output
+>>     } else {
+>>         Write-Host "`nExplanation test failed." -ForegroundColor Red
+>>     }
+>>
+>>     Write-Host "`n=== TEST COMPLETE ===" -ForegroundColor Cyan
+>> }
+
+=== 1. EXPLAINIT AGENT CARD ===
+{
+    "name":  "Explainit",
+    "description":  "Explains supplied evidence using caller-provided domain context. Does not route questions or retrieve data.",
+    "supportedInterfaces":  [
+                                {
+                                    "url":  "http://localhost:8091/a2a",
+                                    "protocolBinding":  "JSONRPC",
+                                    "protocolVersion":  "1.0"
+                                }
+                            ],
+    "version":  "0.2.0",
+    "capabilities":  {
+                         "streaming":  false
+                     },
+    "defaultInputModes":  [
+                              "application/json"
+                          ],
+    "defaultOutputModes":  [
+                               "text/plain",
+                               "application/json"
+                           ],
+    "skills":  [
+                   {
+                       "id":  "explain-evidence",
+                       "name":  "Explain supplied evidence",
+                       "description":  "Accept question, evidence datasets, domain context, verified facts and limitations; return a grounded explanation.",
+                       "tags":  [
+                                    "explanation",
+                                    "evidence",
+                                    "analysis"
+                                ]
+                   }
+               ]
+}
+
+=== 2. AI CORE REGISTRATION ===
+
+=== 3. OLLAMA MODEL STATUS ===
+NAME                      ID              SIZE      MODIFIED
+qwen3-vl:4b               a1b29c246319    3.3 GB    10 days ago
+llama3.2-vision:latest    6f2f9757ae97    7.8 GB    10 days ago
+llama3.2:latest           a80c4f17acd5    2.0 GB    4 weeks ago
+
+=== 4. SAMPLE EVIDENCE ===
+{
+  "contract_version": "1.0",
+  "question": "Why did Unit A's Combat Power drop?",
+  "evidence": [
+    {
+      "id": "metric_changes",
+      "source": "midas-agent",
+      "completeness": "complete_for_query",
+      "column_meanings": {
+        "previous": "percentage",
+        "current": "percentage",
+        "change": "percentage points"
+      },
+      "rows": [
+        {
+          "previous": 79.07,
+          "current": 72.09,
+          "change": -6.98,
+          "time_ms": 540000
+        }
+      ]
+    }
+  ],
+  "context": {
+    "processor": "Combat Power",
+    "causal_confidence": "association_only"
+  },
+  "facts": [
+    "At 9 minutes (540000 ms), Combat Power changed from 79.07% to 72.09%, a decrease of 6.98 percentage points."
+  ],
+  "limitations": [
+    "No event evidence is supplied to establish a cause."
+  ]
+}
+
+=== 5. GENERATE EXPLANATION ===
+Unit A's Combat Power decreased by 6.98 percentage points from 79.07% to 72.09% at 9 minutes.
+
+Evidence limitations: No event evidence is supplied to establish a cause.
+
+=== EXPLANATION RESULT ===
+{
+  "id": "1688bb6d-1166-4fe3-8024-5c14dfb4ad56",
+  "contextId": "248de5ac-aa2d-4eda-a30c-46248d7637d8",
+  "status": {
+    "state": "TASK_STATE_COMPLETED",
+    "timestamp": "2026-12-01T21:42:11.831780Z"
+  },
+  "artifacts": [
+    {
+      "artifactId": "1f89d94f-7424-457d-a63d-a12b20118930",
+      "name": "analysis_result",
+      "parts": [
+        {
+          "data": {
+            "success": true,
+            "row_count": 1.0,
+            "sql": "",
+            "answer": "Unit A's Combat Power decreased by 6.98 percentage points from 79.07% to 72.09% at 9 minutes.\n\nEvidence limitations: No event evidence is supplied to establish a cause.",
+            "explanation": {
+              "intent": "explain_evidence",
+              "narrative_status": "generated",
+              "sources": [
+                {
+                  "metadata": {},
+                  "row_count": 1.0,
+                  "source": "midas-agent",
+                  "completeness": "complete_for_query",
+                  "id": "metric_changes"
+                }
+              ],
+              "presentation": {
+                "table_expanded": false
+              }
+            },
+            "attempts": 0.0,
+            "error": "",
+            "rows": [
+              {
+                "time_ms": 540000.0,
+                "current": 72.09,
+                "previous": 79.07,
+                "change": -6.98
+              }
+            ]
+          }
+        },
+        {
+          "text": "Unit A's Combat Power decreased by 6.98 percentage points from 79.07% to 72.09% at 9 minutes.\n\nEvidence limitations: No event evidence is supplied to establish a cause."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "messageId": "61ad5736-23d2-4838-b95e-fa5a87a68943",
+      "contextId": "248de5ac-aa2d-4eda-a30c-46248d7637d8",
+      "taskId": "1688bb6d-1166-4fe3-8024-5c14dfb4ad56",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "data": {
+            "limitations": [
+              "No event evidence is supplied to establish a cause."
+            ],
+            "context": {
+              "processor": "Combat Power",
+              "causal_confidence": "association_only"
+            },
+            "contract_version": "1.0",
+            "facts": [
+              "At 9 minutes (540000 ms), Combat Power changed from 79.07% to 72.09%, a decrease of 6.98 percentage points."
+            ],
+            "evidence": [
+              {
+                "column_meanings": {
+                  "current": "percentage",
+                  "previous": "percentage",
+                  "change": "percentage points"
+                },
+                "completeness": "complete_for_query",
+                "source": "midas-agent",
+                "id": "metric_changes",
+                "rows": [
+                  {
+                    "time_ms": 540000.0,
+                    "current": 72.09,
+                    "previous": 79.07,
+                    "change": -6.98
+                  }
+                ]
+              }
+            ],
+            "question": "Why did Unit A's Combat Power drop?"
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "stage": "explaining"
+  }
+}
+
+=== TEST COMPLETE ===
+PS C:\dev - Copy\explainit-agent>
