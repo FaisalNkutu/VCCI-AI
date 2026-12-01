@@ -1,0 +1,441 @@
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\UpdateObjectItemLocationTxn.java:103
+        //Only the single GGeographic point is updated
+        String q = "UPDATE ";
+        q += DB_GGeographicPoint.TABLE;
+        q += " SET ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_LATITUDE_COORDINATE;
+        q += " = '";
+        q += newPt.getGeographicPointLatitudeCoordinate();
+        q += "', ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_LONGITUDE_COORDINATE;
+        q += " = '";
+        q += newPt.getGeographicPointLongitudeCoordinate();
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\UpdateObjectItemLocationTxn.java:105
+        q += DB_GGeographicPoint.TABLE;
+        q += " SET ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_LATITUDE_COORDINATE;
+        q += " = '";
+        q += newPt.getGeographicPointLatitudeCoordinate();
+        q += "', ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_LONGITUDE_COORDINATE;
+        q += " = '";
+        q += newPt.getGeographicPointLongitudeCoordinate();
+        q += "' WHERE ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_ID;
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\UpdateObjectItemLocationTxn.java:107
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_LATITUDE_COORDINATE;
+        q += " = '";
+        q += newPt.getGeographicPointLatitudeCoordinate();
+        q += "', ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_LONGITUDE_COORDINATE;
+        q += " = '";
+        q += newPt.getGeographicPointLongitudeCoordinate();
+        q += "' WHERE ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_ID;
+        q += "  = '";
+        q += oldPt.getGeographicPointId();
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\UpdateObjectItemLocationTxn.java:109
+        q += newPt.getGeographicPointLatitudeCoordinate();
+        q += "', ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_LONGITUDE_COORDINATE;
+        q += " = '";
+        q += newPt.getGeographicPointLongitudeCoordinate();
+        q += "' WHERE ";
+        q += DB_GGeographicPoint.GEOGRAPHIC_POINT_ID;
+        q += "  = '";
+        q += oldPt.getGeographicPointId();
+        q += "'";
+
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\cursit\GetObjectItemLocationsByTimeTxn.java:143
+                rs.getString(
+                        DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_RELATIVE_SPEED_CODE),
+                rs.getDouble(DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_ALTITUDE),
+                rs.getDouble(
+                        DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_LATITUDE_COORDINATE),
+                rs.getDouble(
+                        DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_LONGITUDE_COORDINATE),
+                rs.getLong(
+                        DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_EXTERNAL_REFERENCE_TIME),
+                rs.getLong(DB_GObjectItemLocation.OBJECT_ITEM_LOCATION_SIMULATION_OFFSET_TIME));
+    }
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\cursit\GetObjectItemLocationsByTimeTxn.java:145
+                rs.getDouble(DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_ALTITUDE),
+                rs.getDouble(
+                        DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_LATITUDE_COORDINATE),
+                rs.getDouble(
+                        DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_LONGITUDE_COORDINATE),
+                rs.getLong(
+                        DB_GObjectItemPointLocation.OBJECT_ITEM_POINT_LOCATION_EXTERNAL_REFERENCE_TIME),
+                rs.getLong(DB_GObjectItemLocation.OBJECT_ITEM_LOCATION_SIMULATION_OFFSET_TIME));
+    }
+
+    private GObjectItemLocation buildGObjectItemLocation(ResultSet rs) throws SQLException {
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\metrics\GetLatestMetObjectItemPointLocationsTxn.java:84
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_SPEED_RATE),
+                rs.getString(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_MEANING_CODE),
+                rs.getString(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_RELATIVE_SPEED_CODE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_ALTITUDE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_LATITUDE_COORDINATE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_LONGITUDE_COORDINATE),
+                rs.getLong(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_EXTERNAL_REFERENCE_TIME),
+                rs.getLong(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_SIMULATION_OFFSET_TIME));
+    }
+
+}
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\metrics\GetLatestMetObjectItemPointLocationsTxn.java:85
+                rs.getString(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_MEANING_CODE),
+                rs.getString(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_RELATIVE_SPEED_CODE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_ALTITUDE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_LATITUDE_COORDINATE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_LONGITUDE_COORDINATE),
+                rs.getLong(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_EXTERNAL_REFERENCE_TIME),
+                rs.getLong(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_SIMULATION_OFFSET_TIME));
+    }
+
+}
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\metrics\GetMetObjectItemPointLocationsByTimeTxn.java:90
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_SPEED_RATE),
+                rs.getString(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_MEANING_CODE),
+                rs.getString(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_RELATIVE_SPEED_CODE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_ALTITUDE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_LATITUDE_COORDINATE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_LONGITUDE_COORDINATE),
+                rs.getLong(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_EXTERNAL_REFERENCE_TIME),
+                rs.getLong(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_SIMULATION_OFFSET_TIME));
+    }
+
+}
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\dbtxns\metrics\GetMetObjectItemPointLocationsByTimeTxn.java:91
+                rs.getString(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_MEANING_CODE),
+                rs.getString(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_RELATIVE_SPEED_CODE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_ALTITUDE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_LATITUDE_COORDINATE),
+                rs.getDouble(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_LONGITUDE_COORDINATE),
+                rs.getLong(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_EXTERNAL_REFERENCE_TIME),
+                rs.getLong(DB_GMetObjectItemPointLocation.MET_OBJECT_ITEM_POINT_LOCATION_SIMULATION_OFFSET_TIME));
+    }
+
+}
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\util\LocationUtil.java:24
+public class LocationUtil {
+
+    public static GGeographicPoint createGeographicPoint(double lat, double lon) {
+        GGeographicPoint point = new GGeographicPoint();
+        point.setGeographicPointLatitudeCoordinate(lat);
+        point.setGeographicPointLongitudeCoordinate(lon);
+        return point;
+    }
+
+    public static DLine createLine(LinkedList<GeoObj> points) {
+        DLine line = new DLine();
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\util\LocationUtil.java:25
+
+    public static GGeographicPoint createGeographicPoint(double lat, double lon) {
+        GGeographicPoint point = new GGeographicPoint();
+        point.setGeographicPointLatitudeCoordinate(lat);
+        point.setGeographicPointLongitudeCoordinate(lon);
+        return point;
+    }
+
+    public static DLine createLine(LinkedList<GeoObj> points) {
+        DLine line = new DLine();
+        for (GeoObj p : points) {
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\util\LocationUtil.java:97
+        }
+
+        //need to round here as the database transaction to write to the db will round, and we need a way to verify
+        //that the locations are the same
+        firstConj.setLatitude(TxnUtils.round(firstConj.getLat(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        firstConj.setLongitude(TxnUtils.round(firstConj.getLon(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        secondConj.setLatitude(TxnUtils.round(secondConj.getLat(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        secondConj.setLongitude(TxnUtils.round(secondConj.getLon(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+
+        return createEllipseByPoints(centerPoint, firstConj, secondConj);
+    }
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\util\LocationUtil.java:98
+
+        //need to round here as the database transaction to write to the db will round, and we need a way to verify
+        //that the locations are the same
+        firstConj.setLatitude(TxnUtils.round(firstConj.getLat(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        firstConj.setLongitude(TxnUtils.round(firstConj.getLon(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        secondConj.setLatitude(TxnUtils.round(secondConj.getLat(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        secondConj.setLongitude(TxnUtils.round(secondConj.getLon(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+
+        return createEllipseByPoints(centerPoint, firstConj, secondConj);
+    }
+
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\util\LocationUtil.java:99
+        //need to round here as the database transaction to write to the db will round, and we need a way to verify
+        //that the locations are the same
+        firstConj.setLatitude(TxnUtils.round(firstConj.getLat(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        firstConj.setLongitude(TxnUtils.round(firstConj.getLon(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        secondConj.setLatitude(TxnUtils.round(secondConj.getLat(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        secondConj.setLongitude(TxnUtils.round(secondConj.getLon(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+
+        return createEllipseByPoints(centerPoint, firstConj, secondConj);
+    }
+
+    public static DFanArea createFanArea(
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\util\LocationUtil.java:100
+        //that the locations are the same
+        firstConj.setLatitude(TxnUtils.round(firstConj.getLat(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        firstConj.setLongitude(TxnUtils.round(firstConj.getLon(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        secondConj.setLatitude(TxnUtils.round(secondConj.getLat(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+        secondConj.setLongitude(TxnUtils.round(secondConj.getLon(), TxnUtils.DECIMAL_PLACES_COORDINATE));
+
+        return createEllipseByPoints(centerPoint, firstConj, secondConj);
+    }
+
+    public static DFanArea createFanArea(
+            GeoObj centerPt,
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\util\LocationUtil.java:279
+            }
+            if (p instanceof GGeographicPoint) {
+                GGeographicPoint geoPoint = (GGeographicPoint) p;
+                GeoObj geoObj = new GeoObj();
+                geoObj.setLatitude(geoPoint.getGeographicPointLatitudeCoordinate());
+                geoObj.setLongitude(geoPoint.getGeographicPointLongitudeCoordinate());
+                geoObjs.add(geoObj);
+            }
+
+        }
+        return geoObjs;
+
+C:\dev - Copy\paradigm\paradigm-core\src\main\java\com\calian\paradigm\core\util\LocationUtil.java:280
+            if (p instanceof GGeographicPoint) {
+                GGeographicPoint geoPoint = (GGeographicPoint) p;
+                GeoObj geoObj = new GeoObj();
+                geoObj.setLatitude(geoPoint.getGeographicPointLatitudeCoordinate());
+                geoObj.setLongitude(geoPoint.getGeographicPointLongitudeCoordinate());
+                geoObjs.add(geoObj);
+            }
+
+        }
+        return geoObjs;
+    }
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:25
+public class ABACUSUnitRelocation implements Serializable{
+
+    private static final long serialVersionUID = 1L;
+    private ABACUSUnit jABACUSUnit;
+    /** ABACUS Latitude Position */
+    private double jLatitude = -100;
+    /** ABACUS Longitude Position */
+    private double jLongitude = -1;
+    /** ABACUS X Coordinate */
+    private int jX = 0;
+    /**ABACUS Y Coordinate */
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:26
+
+    private static final long serialVersionUID = 1L;
+    private ABACUSUnit jABACUSUnit;
+    /** ABACUS Latitude Position */
+    private double jLatitude = -100;
+    /** ABACUS Longitude Position */
+    private double jLongitude = -1;
+    /** ABACUS X Coordinate */
+    private int jX = 0;
+    /**ABACUS Y Coordinate */
+    private int jY = 0;
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:27
+    private static final long serialVersionUID = 1L;
+    private ABACUSUnit jABACUSUnit;
+    /** ABACUS Latitude Position */
+    private double jLatitude = -100;
+    /** ABACUS Longitude Position */
+    private double jLongitude = -1;
+    /** ABACUS X Coordinate */
+    private int jX = 0;
+    /**ABACUS Y Coordinate */
+    private int jY = 0;
+    /** ABACUS Z Coordinate */
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:28
+    private ABACUSUnit jABACUSUnit;
+    /** ABACUS Latitude Position */
+    private double jLatitude = -100;
+    /** ABACUS Longitude Position */
+    private double jLongitude = -1;
+    /** ABACUS X Coordinate */
+    private int jX = 0;
+    /**ABACUS Y Coordinate */
+    private int jY = 0;
+    /** ABACUS Z Coordinate */
+    private int jZ = 0;
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:57
+
+    /**
+     * CONSTRUCTOR
+     * @param unit
+     * @param lat latitude position
+     * @param lng Y longitude position
+     * @param mObj
+     */
+    public ABACUSUnitRelocation(ABACUSUnit unit, double lat, double lng, int direction, DMappedObject mObj) {
+        this(unit, mObj);
+        jLatitude = lat;
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:58
+    /**
+     * CONSTRUCTOR
+     * @param unit
+     * @param lat latitude position
+     * @param lng Y longitude position
+     * @param mObj
+     */
+    public ABACUSUnitRelocation(ABACUSUnit unit, double lat, double lng, int direction, DMappedObject mObj) {
+        this(unit, mObj);
+        jLatitude = lat;
+        jLongitude = lng;
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:63
+     * @param mObj
+     */
+    public ABACUSUnitRelocation(ABACUSUnit unit, double lat, double lng, int direction, DMappedObject mObj) {
+        this(unit, mObj);
+        jLatitude = lat;
+        jLongitude = lng;
+        jDirection = direction;
+    }
+
+    private ABACUSUnitRelocation(ABACUSUnit unit, DMappedObject mObj) {
+        jABACUSUnit = unit;
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:64
+     */
+    public ABACUSUnitRelocation(ABACUSUnit unit, double lat, double lng, int direction, DMappedObject mObj) {
+        this(unit, mObj);
+        jLatitude = lat;
+        jLongitude = lng;
+        jDirection = direction;
+    }
+
+    private ABACUSUnitRelocation(ABACUSUnit unit, DMappedObject mObj) {
+        jABACUSUnit = unit;
+        jMappedObject = mObj;
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:81
+    public ABACUSUnit getUnit() {
+        return jABACUSUnit;
+    }
+
+    public double getLatitude() {
+        return jLatitude;
+    }
+
+    public double getLongitude() {
+        return jLongitude;
+    }
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:82
+        return jABACUSUnit;
+    }
+
+    public double getLatitude() {
+        return jLatitude;
+    }
+
+    public double getLongitude() {
+        return jLongitude;
+    }
+
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:85
+    public double getLatitude() {
+        return jLatitude;
+    }
+
+    public double getLongitude() {
+        return jLongitude;
+    }
+
+    public boolean hasLatLongValues() {
+        return (jLatitude >= -90.0);
+    }
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:86
+        return jLatitude;
+    }
+
+    public double getLongitude() {
+        return jLongitude;
+    }
+
+    public boolean hasLatLongValues() {
+        return (jLatitude >= -90.0);
+    }
+
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-abacus35\src\main\java\com\calian\paradigm\lib\abacus35\message\data\ABACUSUnitRelocation.java:90
+        return jLongitude;
+    }
+
+    public boolean hasLatLongValues() {
+        return (jLatitude >= -90.0);
+    }
+
+    public int getX(){
+        return jX;
+    }
+
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-gis\src\main\java\com\calian\paradigm\lib\gis\notifications\UpdatePointLocationNotification.java:19
+public class UpdatePointLocationNotification extends IconNotification {
+
+    private static final long serialVersionUID = 1L;
+
+  double jLat = DBConstants.INVALID_LATITUDE;
+  double jLon = DBConstants.INVALID_LONGITUDE;
+  Double jBearing = 0d;
+  Double jSpeed = 0d;
+  Double jAltitude = 0d;
+
+  public UpdatePointLocationNotification(
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-gis\src\main\java\com\calian\paradigm\lib\gis\notifications\UpdatePointLocationNotification.java:20
+
+    private static final long serialVersionUID = 1L;
+
+  double jLat = DBConstants.INVALID_LATITUDE;
+  double jLon = DBConstants.INVALID_LONGITUDE;
+  Double jBearing = 0d;
+  Double jSpeed = 0d;
+  Double jAltitude = 0d;
+
+  public UpdatePointLocationNotification(
+          GISRegistrationKey registrationKey,
+
+C:\dev - Copy\paradigm\paradigm-libs\paradigm-lib-ion\src\main\java\com\calian\paradigm\lib\ion\translation\LocationTranslator.java:39
+        ObjectMapper om = new ObjectMapper();
+        LinkedList<LocationObject> mappings = null;
+        boolean success = true;
+        try {
+            mappings = om.readValue(jFile,
+                                    new TypeReference<LinkedList<LocationObject>>() {
+                                    });
+        } catch (IOException e) {
+            success = false;
+        }
+        if (!success || mappings==null || mappings.isEmpty()) {
+PS C:\dev - Copy\ai-core-agent-registration\aicore>
