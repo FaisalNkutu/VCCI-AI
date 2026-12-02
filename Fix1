@@ -1,0 +1,44 @@
+& {
+    $file = 'C:\dev - Copy\explainit-agent\tests\evidence_example.json'
+
+    $evidence = Get-Content -LiteralPath $file -Raw
+
+    $evidence = $evidence |
+        ConvertFrom-Json |
+        ConvertTo-Json -Depth 30 -Compress
+
+    Set-Clipboard -Value $evidence
+
+    Write-Host "`n=== EVIDENCE COPIED TO CLIPBOARD ===" -ForegroundColor Green
+
+    $body = @{
+        agentId = 'http://localhost:8091'
+        message = $evidence
+        contextId = [guid]::NewGuid().ToString()
+    } | ConvertTo-Json -Depth 30
+
+    Write-Host "`n=== TEST CHATBOT BACKEND ===" -ForegroundColor Cyan
+
+    try {
+        $result = Invoke-RestMethod `
+            -Uri 'http://127.0.0.1:8797/api/ai-core/execute' `
+            -Method Post `
+            -ContentType 'application/json' `
+            -Body $body `
+            -TimeoutSec 190
+
+        $result | ConvertTo-Json -Depth 30
+
+        if ($result.success -eq $true) {
+            Write-Host "`n=== SUCCESS ===" -ForegroundColor Green
+            Write-Host $result.text
+        }
+
+    } catch {
+        Write-Host $_.Exception.Message -ForegroundColor Red
+        Write-Host $_.ErrorDetails.Message
+    }
+
+    Write-Host "`nReturn to AI Chatbot and press Ctrl+V." `
+        -ForegroundColor Cyan
+}
